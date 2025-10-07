@@ -1,0 +1,11 @@
+repo,bugid,version,result
+ansible,1,buggy,error
+ansible,1,fixed,error
+ansible,2,buggy,fail
+ansible,2,fixed,pass
+ansible,3,buggy,error
+ansible,3,fixed,error
+ansible,4,buggy,error
+ansible,4,fixed,error
+ansible,5,buggy,error
+ansible,5,fixed,error

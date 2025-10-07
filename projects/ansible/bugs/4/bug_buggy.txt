@@ -3,13 +3,31 @@ RUN EVERY COMMAND
 0
 
 
-Traceback (most recent call last):
-  File "/opt/conda/envs/d8338e0c513d29836e45b0d25f09555e/bin/pytest", line 3, in <module>
-    from pytest import main
-  File "/opt/conda/envs/d8338e0c513d29836e45b0d25f09555e/lib/python3.13/site-packages/pytest.py", line 7, in <module>
-    from _pytest.assertion import register_assert_rewrite
-  File "/opt/conda/envs/d8338e0c513d29836e45b0d25f09555e/lib/python3.13/site-packages/_pytest/assertion/__init__.py", line 12, in <module>
-    from _pytest.assertion import rewrite
-  File "/opt/conda/envs/d8338e0c513d29836e45b0d25f09555e/lib/python3.13/site-packages/_pytest/assertion/rewrite.py", line 8, in <module>
-    import imp
-ModuleNotFoundError: No module named 'imp'
+ERROR: found no collectors for /home/user/BugsInPy/temp/projects/ansible/test/units/playbook/test_collectionsearch.py::test_collection_static_warning
+
+============================= test session starts ==============================
+platform linux -- Python 3.13.7, pytest-8.4.2, pluggy-1.5.0
+rootdir: /home/user/BugsInPy/temp/projects/ansible
+plugins: mock-3.15.1
+collected 0 items / 1 error
+
+==================================== ERRORS ====================================
+________ ERROR collecting test/units/playbook/test_collectionsearch.py _________
+ImportError while importing test module '/home/user/BugsInPy/temp/projects/ansible/test/units/playbook/test_collectionsearch.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/opt/conda/envs/d8338e0c513d29836e45b0d25f09555e/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/units/playbook/test_collectionsearch.py:21: in <module>
+    from ansible.playbook.collectionsearch import CollectionSearch
+/opt/conda/envs/d8338e0c513d29836e45b0d25f09555e/lib/python3.13/site-packages/ansible_base-2.10.0.dev0-py3.13.egg/ansible/playbook/__init__.py:24: in <module>
+    from ansible import constants as C
+/opt/conda/envs/d8338e0c513d29836e45b0d25f09555e/lib/python3.13/site-packages/ansible_base-2.10.0.dev0-py3.13.egg/ansible/constants.py:19: in <module>
+    from ansible.config.manager import ConfigManager, ensure_type, get_ini_config_value
+/opt/conda/envs/d8338e0c513d29836e45b0d25f09555e/lib/python3.13/site-packages/ansible_base-2.10.0.dev0-py3.13.egg/ansible/config/manager.py:29: in <module>
+    from ansible.module_utils.six.moves import configparser
+E   ModuleNotFoundError: No module named 'ansible.module_utils.six.moves'
+=========================== short test summary info ============================
+ERROR test/units/playbook/test_collectionsearch.py
+=============================== 1 error in 0.04s ===============================

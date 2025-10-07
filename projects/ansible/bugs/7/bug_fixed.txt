@@ -3,13 +3,24 @@ RUN EVERY COMMAND
 0
 
 
-Traceback (most recent call last):
-  File "/opt/conda/envs/ba8c90a2b7fd1c471c7552ef9ab46990/bin/pytest", line 3, in <module>
-    from pytest import main
-  File "/opt/conda/envs/ba8c90a2b7fd1c471c7552ef9ab46990/lib/python3.13/site-packages/pytest.py", line 7, in <module>
-    from _pytest.assertion import register_assert_rewrite
-  File "/opt/conda/envs/ba8c90a2b7fd1c471c7552ef9ab46990/lib/python3.13/site-packages/_pytest/assertion/__init__.py", line 12, in <module>
-    from _pytest.assertion import rewrite
-  File "/opt/conda/envs/ba8c90a2b7fd1c471c7552ef9ab46990/lib/python3.13/site-packages/_pytest/assertion/rewrite.py", line 8, in <module>
-    import imp
-ModuleNotFoundError: No module named 'imp'
+ERROR: found no collectors for /home/user/BugsInPy/temp/projects/ansible/test/units/modules/network/eos/test_eos_vlans.py::TestEosVlansModule::test_eos_vlan_replaced
+
+============================= test session starts ==============================
+platform linux -- Python 3.13.7, pytest-8.4.2, pluggy-1.5.0
+rootdir: /home/user/BugsInPy/temp/projects/ansible
+collected 0 items / 1 error
+
+==================================== ERRORS ====================================
+______ ERROR collecting test/units/modules/network/eos/test_eos_vlans.py _______
+ImportError while importing test module '/home/user/BugsInPy/temp/projects/ansible/test/units/modules/network/eos/test_eos_vlans.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/opt/conda/envs/ba8c90a2b7fd1c471c7552ef9ab46990/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/units/modules/network/eos/test_eos_vlans.py:10: in <module>
+    from ansible.modules.network.eos import eos_vlans
+E   ModuleNotFoundError: No module named 'ansible.modules.network'
+=========================== short test summary info ============================
+ERROR test/units/modules/network/eos/test_eos_vlans.py
+=============================== 1 error in 0.03s ===============================

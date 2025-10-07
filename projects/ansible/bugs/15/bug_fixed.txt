@@ -3,13 +3,28 @@ RUN EVERY COMMAND
 0
 
 
-Traceback (most recent call last):
-  File "/opt/conda/envs/41b75b04c9246936c6b70d71eb13baca/bin/pytest", line 3, in <module>
-    from pytest import main
-  File "/opt/conda/envs/41b75b04c9246936c6b70d71eb13baca/lib/python3.13/site-packages/pytest.py", line 7, in <module>
-    from _pytest.assertion import register_assert_rewrite
-  File "/opt/conda/envs/41b75b04c9246936c6b70d71eb13baca/lib/python3.13/site-packages/_pytest/assertion/__init__.py", line 12, in <module>
-    from _pytest.assertion import rewrite
-  File "/opt/conda/envs/41b75b04c9246936c6b70d71eb13baca/lib/python3.13/site-packages/_pytest/assertion/rewrite.py", line 8, in <module>
-    import imp
-ModuleNotFoundError: No module named 'imp'
+ERROR: found no collectors for /home/user/BugsInPy/temp/projects/ansible/test/units/modules/network/eos/test_eos_eapi.py::TestEosEapiModule::test_eos_eapi_vrf
+
+============================= test session starts ==============================
+platform linux -- Python 3.13.7, pytest-8.4.2, pluggy-1.5.0
+rootdir: /home/user/BugsInPy/temp/projects/ansible
+collected 0 items / 1 error
+
+==================================== ERRORS ====================================
+_______ ERROR collecting test/units/modules/network/eos/test_eos_eapi.py _______
+ImportError while importing test module '/home/user/BugsInPy/temp/projects/ansible/test/units/modules/network/eos/test_eos_eapi.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/opt/conda/envs/41b75b04c9246936c6b70d71eb13baca/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/units/modules/network/eos/test_eos_eapi.py:23: in <module>
+    from ansible.modules.network.eos import eos_eapi
+/opt/conda/envs/41b75b04c9246936c6b70d71eb13baca/lib/python3.13/site-packages/ansible-2.10.0.dev0-py3.13.egg/ansible/modules/network/eos/eos_eapi.py:174: in <module>
+    from ansible.module_utils.basic import AnsibleModule
+/opt/conda/envs/41b75b04c9246936c6b70d71eb13baca/lib/python3.13/site-packages/ansible-2.10.0.dev0-py3.13.egg/ansible/module_utils/basic.py:171: in <module>
+    from ansible.module_utils.six.moves import map, reduce, shlex_quote
+E   ModuleNotFoundError: No module named 'ansible.module_utils.six.moves'
+=========================== short test summary info ============================
+ERROR test/units/modules/network/eos/test_eos_eapi.py
+=============================== 1 error in 0.05s ===============================
