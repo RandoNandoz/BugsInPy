@@ -3,7 +3,41 @@ RUN EVERY COMMAND
 0
 
 
+/home/user/BugsInPy/temp/projects/youtube-dl/test/test_YoutubeDL.py:543: SyntaxWarning: invalid escape sequence '\s'
+  }), '^\s*10k$')
+/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/utils.py:499: SyntaxWarning: invalid escape sequence '\s'
+  path_part if path_part in ['.', '..'] else re.sub('(?:[/<>:"\\|\\\\?\\*]|[\s.]$)', '#', path_part)
+/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/utils.py:1181: SyntaxWarning: invalid escape sequence '\d'
+  match = re.match('(now|today)(?P<sign>[+-])(?P<time>\d+)(?P<unit>day|week|month|year)(s)?', date_str)
+======================================================================
+ERROR: test_YoutubeDL (unittest.loader._FailedTest.test_YoutubeDL)
 ----------------------------------------------------------------------
-Ran 1 test in 0.167s
+ImportError: Failed to import test module: test_YoutubeDL
+Traceback (most recent call last):
+  File "/opt/conda/envs/68b329da9893e34099c7d8ad5cb9c940/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/user/BugsInPy/temp/projects/youtube-dl/test/test_YoutubeDL.py", line 13, in <module>
+    from test.helper import FakeYDL, assertRegexpMatches
+  File "/home/user/BugsInPy/temp/projects/youtube-dl/test/helper.py", line 12, in <module>
+    import youtube_dl.extractor
+  File "/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/__init__.py", line 15, in <module>
+    from .options import (
+        parseOpts,
+    )
+  File "/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/options.py", line 8, in <module>
+    from .downloader.external import list_external_downloaders
+  File "/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/downloader/__init__.py", line 3, in <module>
+    from .common import FileDownloader
+  File "/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/downloader/common.py", line 10, in <module>
+    from ..utils import (
+    ...<5 lines>...
+    )
+  File "/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/utils.py", line 24, in <module>
+    import pipes
+ModuleNotFoundError: No module named 'pipes'
 
-OK
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

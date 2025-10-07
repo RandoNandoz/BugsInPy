@@ -3,31 +3,16 @@ RUN EVERY COMMAND
 0
 
 
-============================= test session starts ==============================
-platform linux -- Python 3.8.3, pytest-5.4.2, py-1.8.1, pluggy-0.13.1
-rootdir: /home/user/BugsInPy/temp/projects/pandas, inifile: setup.cfg
-plugins: hypothesis-5.15.1
-collected 1 item
-
-pandas/tests/reshape/test_pivot.py F                                     [100%]
-
-=================================== FAILURES ===================================
-__________________ TestPivotTable.test_pivot_table_retains_tz __________________
-
-self = <pandas.tests.reshape.test_pivot.TestPivotTable object at 0x7fbf569646a0>
-
-    def test_pivot_table_retains_tz(self):
-        dti = date_range("2016-01-01", periods=3, tz="Europe/Amsterdam")
-        df = DataFrame({"A": np.random.randn(3), "B": np.random.randn(3), "C": dti})
-        result = df.pivot_table(index=["B", "C"], dropna=False)
-    
-        # check tz retention
->       assert result.index.levels[1].equals(dti)
-E       AssertionError: assert False
-E        +  where False = <bound method DatetimeIndexOpsMixin.equals of DatetimeIndex(['2015-12-31 23:00:00', '2016-01-01 23:00:00',\n               '2016-01-02 23:00:00'],\n              dtype='datetime64[ns]', name='C', freq=None)>(DatetimeIndex(['2016-01-01 00:00:00+01:00', '2016-01-02 00:00:00+01:00',\n               '2016-01-03 00:00:00+01:00'],\n              dtype='datetime64[ns, Europe/Amsterdam]', freq='D'))
-E        +    where <bound method DatetimeIndexOpsMixin.equals of DatetimeIndex(['2015-12-31 23:00:00', '2016-01-01 23:00:00',\n               '2016-01-02 23:00:00'],\n              dtype='datetime64[ns]', name='C', freq=None)> = DatetimeIndex(['2015-12-31 23:00:00', '2016-01-01 23:00:00',\n               '2016-01-02 23:00:00'],\n              dtype='datetime64[ns]', name='C', freq=None).equals
-
-pandas/tests/reshape/test_pivot.py:1035: AssertionError
-=========================== short test summary info ============================
-FAILED pandas/tests/reshape/test_pivot.py::TestPivotTable::test_pivot_table_retains_tz
-============================== 1 failed in 0.28s ===============================
+Traceback (most recent call last):
+  File "/opt/conda/envs/e0257c6a1a0a472b1cb74d23e1c0e6ad/bin/pytest", line 3, in <module>
+    from pytest import main
+  File "/opt/conda/envs/e0257c6a1a0a472b1cb74d23e1c0e6ad/lib/python3.13/site-packages/pytest/__init__.py", line 6, in <module>
+    from _pytest.assertion import register_assert_rewrite
+  File "/opt/conda/envs/e0257c6a1a0a472b1cb74d23e1c0e6ad/lib/python3.13/site-packages/_pytest/assertion/__init__.py", line 9, in <module>
+    from _pytest.assertion import rewrite
+  File "/opt/conda/envs/e0257c6a1a0a472b1cb74d23e1c0e6ad/lib/python3.13/site-packages/_pytest/assertion/rewrite.py", line 22, in <module>
+    from _pytest._io.saferepr import saferepr
+  File "/opt/conda/envs/e0257c6a1a0a472b1cb74d23e1c0e6ad/lib/python3.13/site-packages/_pytest/_io/__init__.py", line 4, in <module>
+    from py.io import TerminalWriter as BaseTerminalWriter  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ImportError: cannot import name 'TerminalWriter' from 'py.io' (unknown location)

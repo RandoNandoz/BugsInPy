@@ -4,19 +4,47 @@ RUN EVERY COMMAND
 0
 
 
-/home/user/BugsInPy/temp/projects/scrapy/tests/test_downloadermiddleware_redirect.py:161: DeprecationWarning: Please use assertEqual instead.
-  self.assertEquals(perc_encoded_utf8_url, req_result.url)
+======================================================================
+ERROR: test_downloadermiddleware_redirect (unittest.loader._FailedTest.test_downloadermiddleware_redirect)
 ----------------------------------------------------------------------
-Ran 1 test in 0.356s
+ImportError: Failed to import test module: test_downloadermiddleware_redirect
+Traceback (most recent call last):
+  File "/opt/conda/envs/876ab876b2ad724874767da00d5ead70/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_downloadermiddleware_redirect.py", line 5, in <module>
+    from scrapy.downloadermiddlewares.redirect import RedirectMiddleware, MetaRefreshMiddleware
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/__init__.py", line 27, in <module>
+    from . import _monkeypatches
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/_monkeypatches.py", line 2, in <module>
+    from six.moves import copyreg
+ModuleNotFoundError: No module named 'six.moves'
 
-OK
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
 RUN EVERY COMMAND
 1
 python -m unittest -q tests.test_downloadermiddleware_redirect.RedirectMiddlewareTest.test_latin1_location
 
-/home/user/BugsInPy/temp/projects/scrapy/tests/test_downloadermiddleware_redirect.py:169: DeprecationWarning: Please use assertEqual instead.
-  self.assertEquals(perc_encoded_utf8_url, req_result.url)
+======================================================================
+ERROR: test_downloadermiddleware_redirect (unittest.loader._FailedTest.test_downloadermiddleware_redirect)
 ----------------------------------------------------------------------
-Ran 1 test in 0.254s
+ImportError: Failed to import test module: test_downloadermiddleware_redirect
+Traceback (most recent call last):
+  File "/opt/conda/envs/876ab876b2ad724874767da00d5ead70/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_downloadermiddleware_redirect.py", line 5, in <module>
+    from scrapy.downloadermiddlewares.redirect import RedirectMiddleware, MetaRefreshMiddleware
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/__init__.py", line 27, in <module>
+    from . import _monkeypatches
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/_monkeypatches.py", line 2, in <module>
+    from six.moves import copyreg
+ModuleNotFoundError: No module named 'six.moves'
 
-OK
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

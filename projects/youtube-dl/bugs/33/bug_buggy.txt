@@ -3,21 +3,35 @@ RUN EVERY COMMAND
 0
 
 
+/home/user/BugsInPy/temp/projects/youtube-dl/test/test_utils.py:368: SyntaxWarning: invalid escape sequence '\D'
+  test_str = 'C:\Documents and Settings\тест\Application Data'
+/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/utils.py:1013: SyntaxWarning: invalid escape sequence '\d'
+  match = re.match('(now|today)(?P<sign>[+-])(?P<time>\d+)(?P<unit>day|week|month|year)(s)?', date_str)
 ======================================================================
-ERROR: test_parse_iso8601 (test.test_utils.TestUtil)
+ERROR: test_utils (unittest.loader._FailedTest.test_utils)
 ----------------------------------------------------------------------
+ImportError: Failed to import test module: test_utils
 Traceback (most recent call last):
-  File "/home/user/BugsInPy/temp/projects/youtube-dl/test/test_utils.py", line 292, in test_parse_iso8601
-    self.assertEqual(parse_iso8601('2014-03-23T22:04:26.1234Z'), 1395612266)
-  File "/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/utils.py", line 942, in parse_iso8601
-    dt = datetime.datetime.strptime(date_str, date_format) - timezone
-  File "/opt/conda/envs/7c82e6e79bef089fa6b92454d0dfbaa4/lib/python3.7/_strptime.py", line 577, in _strptime_datetime
-    tt, fraction, gmtoff_fraction = _strptime(data_string, format)
-  File "/opt/conda/envs/7c82e6e79bef089fa6b92454d0dfbaa4/lib/python3.7/_strptime.py", line 362, in _strptime
-    data_string[found.end():])
-ValueError: unconverted data remains: .1234
+  File "/opt/conda/envs/68b329da9893e34099c7d8ad5cb9c940/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/user/BugsInPy/temp/projects/youtube-dl/test/test_utils.py", line 18, in <module>
+    from youtube_dl.utils import (
+    ...<32 lines>...
+    )
+  File "/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/__init__.py", line 13, in <module>
+    from .options import (
+        parseOpts,
+    )
+  File "/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/options.py", line 8, in <module>
+    from .utils import (
+    ...<4 lines>...
+    )
+  File "/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/utils.py", line 19, in <module>
+    import pipes
+ModuleNotFoundError: No module named 'pipes'
+
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.015s
+Ran 1 test in 0.000s
 
 FAILED (errors=1)

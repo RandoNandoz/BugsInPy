@@ -3,59 +3,16 @@ RUN EVERY COMMAND
 0
 
 
-============================= test session starts ==============================
-platform linux -- Python 3.8.3, pytest-5.4.2, py-1.8.1, pluggy-0.13.1
-rootdir: /home/user/BugsInPy/temp/projects/pandas, inifile: setup.cfg
-plugins: hypothesis-5.15.1
-collected 1 item
-
-pandas/tests/test_strings.py F                                           [100%]
-
-=================================== FAILURES ===================================
-___________________ TestStringMethods.test_repeat_with_null ____________________
-
-x = <NA>, r = 4
-
-    def rep(x, r):
-        try:
->           return bytes.__mul__(x, r)
-E           TypeError: descriptor '__mul__' requires a 'bytes' object but received a 'NAType'
-
-pandas/core/strings.py:779: TypeError
-
-During handling of the above exception, another exception occurred:
-
-self = <pandas.tests.test_strings.TestStringMethods object at 0x7eff900fb7c0>
-
-    def test_repeat_with_null(self):
-        # GH: 31632
-        values = Series(["a", None], dtype="string")
->       result = values.str.repeat([3, 4])
-
-pandas/tests/test_strings.py:1163: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-pandas/core/strings.py:1944: in wrapper
-    return func(self, *args, **kwargs)
-pandas/core/strings.py:2774: in repeat
-    result = str_repeat(self._parent, repeats)
-pandas/core/strings.py:784: in str_repeat
-    result = libops.vec_binop(np.asarray(arr), repeats, rep)
-pandas/_libs/ops.pyx:241: in pandas._libs.ops.vec_binop
-    raise
-pandas/_libs/ops.pyx:234: in pandas._libs.ops.vec_binop
-    result[i] = op(x, y)
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-
-x = <NA>, r = 4
-
-    def rep(x, r):
-        try:
-            return bytes.__mul__(x, r)
-        except TypeError:
->           return str.__mul__(x, r)
-E           TypeError: descriptor '__mul__' requires a 'str' object but received a 'NAType'
-
-pandas/core/strings.py:781: TypeError
-=========================== short test summary info ============================
-FAILED pandas/tests/test_strings.py::TestStringMethods::test_repeat_with_null
-============================== 1 failed in 0.63s ===============================
+Traceback (most recent call last):
+  File "/opt/conda/envs/607d26f97dd103abf0b048b22a054c4f/bin/pytest", line 3, in <module>
+    from pytest import main
+  File "/opt/conda/envs/607d26f97dd103abf0b048b22a054c4f/lib/python3.13/site-packages/pytest/__init__.py", line 6, in <module>
+    from _pytest.assertion import register_assert_rewrite
+  File "/opt/conda/envs/607d26f97dd103abf0b048b22a054c4f/lib/python3.13/site-packages/_pytest/assertion/__init__.py", line 9, in <module>
+    from _pytest.assertion import rewrite
+  File "/opt/conda/envs/607d26f97dd103abf0b048b22a054c4f/lib/python3.13/site-packages/_pytest/assertion/rewrite.py", line 22, in <module>
+    from _pytest._io.saferepr import saferepr
+  File "/opt/conda/envs/607d26f97dd103abf0b048b22a054c4f/lib/python3.13/site-packages/_pytest/_io/__init__.py", line 4, in <module>
+    from py.io import TerminalWriter as BaseTerminalWriter  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ImportError: cannot import name 'TerminalWriter' from 'py.io' (unknown location)

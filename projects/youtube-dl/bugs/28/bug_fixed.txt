@@ -3,7 +3,39 @@ RUN EVERY COMMAND
 0
 
 
+/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/utils.py:369: SyntaxWarning: invalid escape sequence '\s'
+  path_part if path_part in ['.', '..'] else re.sub('(?:[/<>:"\\|\\\\?\\*]|[\s.]$)', '#', path_part)
+/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/utils.py:945: SyntaxWarning: invalid escape sequence '\d'
+  match = re.match('(now|today)(?P<sign>[+-])(?P<time>\d+)(?P<unit>day|week|month|year)(s)?', date_str)
+======================================================================
+ERROR: test_utils (unittest.loader._FailedTest.test_utils)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_utils
+Traceback (most recent call last):
+  File "/opt/conda/envs/86e0ad51c7b4d744bd8aca2a61edd295/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/user/BugsInPy/temp/projects/youtube-dl/test/test_utils.py", line 18, in <module>
+    from youtube_dl.utils import (
+    ...<51 lines>...
+    )
+  File "/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/__init__.py", line 15, in <module>
+    from .options import (
+        parseOpts,
+    )
+  File "/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/options.py", line 7, in <module>
+    from .downloader.external import list_external_downloaders
+  File "/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/downloader/__init__.py", line 3, in <module>
+    from .common import FileDownloader
+  File "/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/downloader/common.py", line 9, in <module>
+    from ..utils import (
+    ...<4 lines>...
+    )
+  File "/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/utils.py", line 23, in <module>
+    import pipes
+ModuleNotFoundError: No module named 'pipes'
+
+
 ----------------------------------------------------------------------
 Ran 1 test in 0.000s
 
-OK
+FAILED (errors=1)

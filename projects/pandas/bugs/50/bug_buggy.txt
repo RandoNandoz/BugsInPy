@@ -3,83 +3,16 @@ RUN EVERY COMMAND
 0
 
 
-============================= test session starts ==============================
-platform linux -- Python 3.8.3, pytest-5.4.2, py-1.8.1, pluggy-0.13.1
-rootdir: /home/user/BugsInPy/temp/projects/pandas, inifile: setup.cfg
-plugins: hypothesis-5.15.1
-collected 3 items
-
-pandas/tests/extension/test_categorical.py FFF                           [100%]
-
-=================================== FAILURES ===================================
-____________ TestComparisonOps.test_not_equal_with_na[categories0] _____________
-
-self = <pandas.tests.extension.test_categorical.TestComparisonOps object at 0x7f40bb4f2c40>
-categories = ['a', 'b']
-
-    @pytest.mark.parametrize(
-        "categories",
-        [["a", "b"], [0, 1], [pd.Timestamp("2019"), pd.Timestamp("2020")]],
-    )
-    def test_not_equal_with_na(self, categories):
-        # https://github.com/pandas-dev/pandas/issues/32276
-        c1 = Categorical.from_codes([-1, 0], categories=categories)
-        c2 = Categorical.from_codes([0, 1], categories=categories)
-    
-        result = c1 != c2
-    
->       assert result.all()
-E       assert False
-E        +  where False = <built-in method all of numpy.ndarray object at 0x7f40c3eeada0>()
-E        +    where <built-in method all of numpy.ndarray object at 0x7f40c3eeada0> = array([False,  True]).all
-
-pandas/tests/extension/test_categorical.py:296: AssertionError
-____________ TestComparisonOps.test_not_equal_with_na[categories1] _____________
-
-self = <pandas.tests.extension.test_categorical.TestComparisonOps object at 0x7f40c3ee7e20>
-categories = [0, 1]
-
-    @pytest.mark.parametrize(
-        "categories",
-        [["a", "b"], [0, 1], [pd.Timestamp("2019"), pd.Timestamp("2020")]],
-    )
-    def test_not_equal_with_na(self, categories):
-        # https://github.com/pandas-dev/pandas/issues/32276
-        c1 = Categorical.from_codes([-1, 0], categories=categories)
-        c2 = Categorical.from_codes([0, 1], categories=categories)
-    
-        result = c1 != c2
-    
->       assert result.all()
-E       assert False
-E        +  where False = <built-in method all of numpy.ndarray object at 0x7f40bb3a4670>()
-E        +    where <built-in method all of numpy.ndarray object at 0x7f40bb3a4670> = array([False,  True]).all
-
-pandas/tests/extension/test_categorical.py:296: AssertionError
-____________ TestComparisonOps.test_not_equal_with_na[categories2] _____________
-
-self = <pandas.tests.extension.test_categorical.TestComparisonOps object at 0x7f40bb3ae670>
-categories = [Timestamp('2019-01-01 00:00:00'), Timestamp('2020-01-01 00:00:00')]
-
-    @pytest.mark.parametrize(
-        "categories",
-        [["a", "b"], [0, 1], [pd.Timestamp("2019"), pd.Timestamp("2020")]],
-    )
-    def test_not_equal_with_na(self, categories):
-        # https://github.com/pandas-dev/pandas/issues/32276
-        c1 = Categorical.from_codes([-1, 0], categories=categories)
-        c2 = Categorical.from_codes([0, 1], categories=categories)
-    
-        result = c1 != c2
-    
->       assert result.all()
-E       assert False
-E        +  where False = <built-in method all of numpy.ndarray object at 0x7f40bb5b05d0>()
-E        +    where <built-in method all of numpy.ndarray object at 0x7f40bb5b05d0> = array([False,  True]).all
-
-pandas/tests/extension/test_categorical.py:296: AssertionError
-=========================== short test summary info ============================
-FAILED pandas/tests/extension/test_categorical.py::TestComparisonOps::test_not_equal_with_na[categories0]
-FAILED pandas/tests/extension/test_categorical.py::TestComparisonOps::test_not_equal_with_na[categories1]
-FAILED pandas/tests/extension/test_categorical.py::TestComparisonOps::test_not_equal_with_na[categories2]
-============================== 3 failed in 0.18s ===============================
+Traceback (most recent call last):
+  File "/opt/conda/envs/0164cca11966f8ed9bd1e46d4ddca4fd/bin/pytest", line 3, in <module>
+    from pytest import main
+  File "/opt/conda/envs/0164cca11966f8ed9bd1e46d4ddca4fd/lib/python3.13/site-packages/pytest/__init__.py", line 6, in <module>
+    from _pytest.assertion import register_assert_rewrite
+  File "/opt/conda/envs/0164cca11966f8ed9bd1e46d4ddca4fd/lib/python3.13/site-packages/_pytest/assertion/__init__.py", line 9, in <module>
+    from _pytest.assertion import rewrite
+  File "/opt/conda/envs/0164cca11966f8ed9bd1e46d4ddca4fd/lib/python3.13/site-packages/_pytest/assertion/rewrite.py", line 22, in <module>
+    from _pytest._io.saferepr import saferepr
+  File "/opt/conda/envs/0164cca11966f8ed9bd1e46d4ddca4fd/lib/python3.13/site-packages/_pytest/_io/__init__.py", line 4, in <module>
+    from py.io import TerminalWriter as BaseTerminalWriter  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ImportError: cannot import name 'TerminalWriter' from 'py.io' (unknown location)

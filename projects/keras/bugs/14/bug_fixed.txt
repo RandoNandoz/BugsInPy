@@ -3,12 +3,16 @@ RUN EVERY COMMAND
 0
 
 
-Using TensorFlow backend.
-ImportError while loading conftest '/home/user/BugsInPy/temp/projects/keras/tests/conftest.py'.
-tests/conftest.py:2: in <module>
-    from keras import backend as K
-/opt/conda/envs/a0a5407915338c9fac99516b5bd41c30/lib/python3.7/site-packages/keras/__init__.py:5: in <module>
-    from . import applications
-/opt/conda/envs/a0a5407915338c9fac99516b5bd41c30/lib/python3.7/site-packages/keras/applications/__init__.py:13: in <module>
-    keras_applications.set_keras_submodules(
-E   AttributeError: module 'keras_applications' has no attribute 'set_keras_submodules'
+Traceback (most recent call last):
+  File "/opt/conda/envs/c4b4035fbcf8dd9a7859e3f49b0aba69/bin/pytest", line 3, in <module>
+    from pytest import main
+  File "/opt/conda/envs/c4b4035fbcf8dd9a7859e3f49b0aba69/lib/python3.13/site-packages/pytest/__init__.py", line 6, in <module>
+    from _pytest.assertion import register_assert_rewrite
+  File "/opt/conda/envs/c4b4035fbcf8dd9a7859e3f49b0aba69/lib/python3.13/site-packages/_pytest/assertion/__init__.py", line 9, in <module>
+    from _pytest.assertion import rewrite
+  File "/opt/conda/envs/c4b4035fbcf8dd9a7859e3f49b0aba69/lib/python3.13/site-packages/_pytest/assertion/rewrite.py", line 22, in <module>
+    from _pytest._io.saferepr import saferepr
+  File "/opt/conda/envs/c4b4035fbcf8dd9a7859e3f49b0aba69/lib/python3.13/site-packages/_pytest/_io/__init__.py", line 4, in <module>
+    from py.io import TerminalWriter as BaseTerminalWriter  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ImportError: cannot import name 'TerminalWriter' from 'py.io' (unknown location)

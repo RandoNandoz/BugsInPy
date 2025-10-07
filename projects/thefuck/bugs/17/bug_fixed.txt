@@ -4,27 +4,27 @@ RUN EVERY COMMAND
 0
 
 
-============================= test session starts ==============================
-platform linux -- Python 3.7.0, pytest-3.10.1, py-1.8.1, pluggy-0.13.1
-benchmark: 3.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
-rootdir: /home/user/BugsInPy/temp/projects/thefuck, inifile:
-plugins: mock-3.1.0, benchmark-3.2.3, docker-pexpect-0.9
-collected 1 item
-
-tests/shells/test_bash.py .                                              [100%]
-
-=========================== 1 passed in 0.13 seconds ===========================
+Traceback (most recent call last):
+  File "/opt/conda/envs/7b85fa1005b458b5d8e2f2889f4a48ca/bin/pytest", line 3, in <module>
+    from pytest import main
+  File "/opt/conda/envs/7b85fa1005b458b5d8e2f2889f4a48ca/lib/python3.13/site-packages/pytest.py", line 7, in <module>
+    from _pytest.assertion import register_assert_rewrite
+  File "/opt/conda/envs/7b85fa1005b458b5d8e2f2889f4a48ca/lib/python3.13/site-packages/_pytest/assertion/__init__.py", line 12, in <module>
+    from _pytest.assertion import rewrite
+  File "/opt/conda/envs/7b85fa1005b458b5d8e2f2889f4a48ca/lib/python3.13/site-packages/_pytest/assertion/rewrite.py", line 8, in <module>
+    import imp
+ModuleNotFoundError: No module named 'imp'
 RUN EVERY COMMAND
 1
 pytest tests/shells/test_bash.py::TestBash::test_get_aliases
 
-============================= test session starts ==============================
-platform linux -- Python 3.7.0, pytest-3.10.1, py-1.8.1, pluggy-0.13.1
-benchmark: 3.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
-rootdir: /home/user/BugsInPy/temp/projects/thefuck, inifile:
-plugins: mock-3.1.0, benchmark-3.2.3, docker-pexpect-0.9
-collected 4 items
-
-tests/shells/test_bash.py ....                                           [100%]
-
-=========================== 4 passed in 0.12 seconds ===========================
+Traceback (most recent call last):
+  File "/opt/conda/envs/7b85fa1005b458b5d8e2f2889f4a48ca/bin/pytest", line 3, in <module>
+    from pytest import main
+  File "/opt/conda/envs/7b85fa1005b458b5d8e2f2889f4a48ca/lib/python3.13/site-packages/pytest.py", line 7, in <module>
+    from _pytest.assertion import register_assert_rewrite
+  File "/opt/conda/envs/7b85fa1005b458b5d8e2f2889f4a48ca/lib/python3.13/site-packages/_pytest/assertion/__init__.py", line 12, in <module>
+    from _pytest.assertion import rewrite
+  File "/opt/conda/envs/7b85fa1005b458b5d8e2f2889f4a48ca/lib/python3.13/site-packages/_pytest/assertion/rewrite.py", line 8, in <module>
+    import imp
+ModuleNotFoundError: No module named 'imp'

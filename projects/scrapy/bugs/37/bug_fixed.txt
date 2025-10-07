@@ -3,7 +3,19 @@ RUN EVERY COMMAND
 0
 
 
+======================================================================
+ERROR: test_http_request (unittest.loader._FailedTest.test_http_request)
 ----------------------------------------------------------------------
-Ran 1 test in 0.002s
+ImportError: Failed to import test module: test_http_request
+Traceback (most recent call last):
+  File "/opt/conda/envs/15d0f57a2cebdf99242474e1bf120ad2/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_http_request.py", line 2, in <module>
+    import cgi
+ModuleNotFoundError: No module named 'cgi'
 
-OK
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

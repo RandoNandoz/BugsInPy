@@ -3,7 +3,35 @@ RUN EVERY COMMAND
 0
 
 
-----------------------------------------------------------------------
-Ran 1 test in 0.038s
-
-OK
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/opt/conda/envs/68b329da9893e34099c7d8ad5cb9c940/lib/python3.13/unittest/__main__.py", line 18, in <module>
+    main(module=None)
+    ~~~~^^^^^^^^^^^^^
+  File "/opt/conda/envs/68b329da9893e34099c7d8ad5cb9c940/lib/python3.13/unittest/main.py", line 103, in __init__
+    self.parseArgs(argv)
+    ~~~~~~~~~~~~~~^^^^^^
+  File "/opt/conda/envs/68b329da9893e34099c7d8ad5cb9c940/lib/python3.13/unittest/main.py", line 142, in parseArgs
+    self.createTests()
+    ~~~~~~~~~~~~~~~~^^
+  File "/opt/conda/envs/68b329da9893e34099c7d8ad5cb9c940/lib/python3.13/unittest/main.py", line 153, in createTests
+    self.test = self.testLoader.loadTestsFromNames(self.testNames,
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+                                                   self.module)
+                                                   ^^^^^^^^^^^^
+  File "/opt/conda/envs/68b329da9893e34099c7d8ad5cb9c940/lib/python3.13/unittest/loader.py", line 207, in loadTestsFromNames
+    suites = [self.loadTestsFromName(name, module) for name in names]
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/opt/conda/envs/68b329da9893e34099c7d8ad5cb9c940/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/user/BugsInPy/temp/projects/tornado/tornado/test/auth_test.py", line 8, in <module>
+    from tornado.auth import OpenIdMixin, OAuthMixin, OAuth2Mixin, TwitterMixin, AuthError, GoogleOAuth2Mixin, FacebookGraphMixin
+  File "/home/user/BugsInPy/temp/projects/tornado/tornado/auth.py", line 80, in <module>
+    from tornado import httpclient
+  File "/home/user/BugsInPy/temp/projects/tornado/tornado/httpclient.py", line 49, in <module>
+    from tornado import httputil, stack_context
+  File "/home/user/BugsInPy/temp/projects/tornado/tornado/httputil.py", line 101, in <module>
+    class HTTPHeaders(collections.MutableMapping):
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'collections' has no attribute 'MutableMapping'

@@ -3,53 +3,21 @@ RUN EVERY COMMAND
 0
 
 
-Expected tree:
-file_input
-  simple_stmt
-    power
-      NAME 'print'
-      trailer
-        LPAR '('
-        STRING '"hello, world"'
-        RPAR ')'
-      /trailer
-    /power
-    NEWLINE '\n'
-  /simple_stmt
-  ENDMARKER ''
-/file_input
-Actual tree:
-file_input
-  simple_stmt
-    power
-      NAME '\n\n' 'print'
-      trailer
-        LPAR '('
-        STRING '"hello, world"'
-        RPAR ')'
-      /trailer
-    /power
-    NEWLINE '\n'
-  /simple_stmt
-  ENDMARKER ''
-/file_input
 ======================================================================
-FAIL: test_beginning_backslash (tests.test_black.BlackTestCase)
+ERROR: test_black (unittest.loader._FailedTest.test_black)
 ----------------------------------------------------------------------
+ImportError: Failed to import test module: test_black
 Traceback (most recent call last):
-  File "/opt/conda/envs/6720714fabfb1cf1ab2248b54d458923/lib/python3.8/unittest/mock.py", line 1325, in patched
-    return func(*newargs, **newkeywargs)
-  File "/home/user/BugsInPy/temp/projects/black/tests/test_black.py", line 646, in test_beginning_backslash
-    self.assertFormatEqual(expected, actual)
-  File "/home/user/BugsInPy/temp/projects/black/tests/test_black.py", line 168, in assertFormatEqual
-    self.assertEqual(expected, actual)
-AssertionError: 'print("hello, world")\n' != '\n\nprint("hello, world")\n'
-+ 
-+ 
-  print("hello, world")
+  File "/opt/conda/envs/d68d145bc22b9d999a6a727a3bd4d2eb/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/user/BugsInPy/temp/projects/black/tests/test_black.py", line 30, in <module>
+    import black
+  File "/home/user/BugsInPy/temp/projects/black/black.py", line 45, in <module>
+    from typed_ast import ast3, ast27
+ModuleNotFoundError: No module named 'typed_ast'
 
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.051s
+Ran 1 test in 0.000s
 
-FAILED (failures=1)
+FAILED (errors=1)

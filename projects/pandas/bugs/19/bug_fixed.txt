@@ -5,38 +5,50 @@ RUN EVERY COMMAND
 0
 
 
-============================= test session starts ==============================
-platform linux -- Python 3.8.3, pytest-5.4.2, py-1.8.1, pluggy-0.13.1
-rootdir: /home/user/BugsInPy/temp/projects/pandas, inifile: setup.cfg
-plugins: hypothesis-5.15.1
-collected 3 items
-
-pandas/tests/indexing/multiindex/test_loc.py ...                         [100%]
-
-============================== 3 passed in 0.05s ===============================
+Traceback (most recent call last):
+  File "/opt/conda/envs/55e4812ac1d54862a06b1b82a861a266/bin/pytest", line 3, in <module>
+    from pytest import main
+  File "/opt/conda/envs/55e4812ac1d54862a06b1b82a861a266/lib/python3.13/site-packages/pytest/__init__.py", line 6, in <module>
+    from _pytest.assertion import register_assert_rewrite
+  File "/opt/conda/envs/55e4812ac1d54862a06b1b82a861a266/lib/python3.13/site-packages/_pytest/assertion/__init__.py", line 9, in <module>
+    from _pytest.assertion import rewrite
+  File "/opt/conda/envs/55e4812ac1d54862a06b1b82a861a266/lib/python3.13/site-packages/_pytest/assertion/rewrite.py", line 22, in <module>
+    from _pytest._io.saferepr import saferepr
+  File "/opt/conda/envs/55e4812ac1d54862a06b1b82a861a266/lib/python3.13/site-packages/_pytest/_io/__init__.py", line 4, in <module>
+    from py.io import TerminalWriter as BaseTerminalWriter  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ImportError: cannot import name 'TerminalWriter' from 'py.io' (unknown location)
 RUN EVERY COMMAND
 1
 pytest pandas/tests/indexing/multiindex/test_loc.py::TestMultiIndexLoc::test_loc_multiindex_list_missing_label
 
-============================= test session starts ==============================
-platform linux -- Python 3.8.3, pytest-5.4.2, py-1.8.1, pluggy-0.13.1
-rootdir: /home/user/BugsInPy/temp/projects/pandas, inifile: setup.cfg
-plugins: hypothesis-5.15.1
-collected 1 item
-
-pandas/tests/indexing/multiindex/test_slice.py .                         [100%]
-
-============================== 1 passed in 0.15s ===============================
+Traceback (most recent call last):
+  File "/opt/conda/envs/55e4812ac1d54862a06b1b82a861a266/bin/pytest", line 3, in <module>
+    from pytest import main
+  File "/opt/conda/envs/55e4812ac1d54862a06b1b82a861a266/lib/python3.13/site-packages/pytest/__init__.py", line 6, in <module>
+    from _pytest.assertion import register_assert_rewrite
+  File "/opt/conda/envs/55e4812ac1d54862a06b1b82a861a266/lib/python3.13/site-packages/_pytest/assertion/__init__.py", line 9, in <module>
+    from _pytest.assertion import rewrite
+  File "/opt/conda/envs/55e4812ac1d54862a06b1b82a861a266/lib/python3.13/site-packages/_pytest/assertion/rewrite.py", line 22, in <module>
+    from _pytest._io.saferepr import saferepr
+  File "/opt/conda/envs/55e4812ac1d54862a06b1b82a861a266/lib/python3.13/site-packages/_pytest/_io/__init__.py", line 4, in <module>
+    from py.io import TerminalWriter as BaseTerminalWriter  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ImportError: cannot import name 'TerminalWriter' from 'py.io' (unknown location)
 RUN EVERY COMMAND
 2
 pytest pandas/tests/indexing/multiindex/test_slice.py::TestMultiIndexSlicers::test_per_axis_per_level_getitem
 
-============================= test session starts ==============================
-platform linux -- Python 3.8.3, pytest-5.4.2, py-1.8.1, pluggy-0.13.1
-rootdir: /home/user/BugsInPy/temp/projects/pandas, inifile: setup.cfg
-plugins: hypothesis-5.15.1
-collected 9 items
-
-pandas/tests/series/indexing/test_getitem.py .........                   [100%]
-
-============================== 9 passed in 0.06s ===============================
+Traceback (most recent call last):
+  File "/opt/conda/envs/55e4812ac1d54862a06b1b82a861a266/bin/pytest", line 3, in <module>
+    from pytest import main
+  File "/opt/conda/envs/55e4812ac1d54862a06b1b82a861a266/lib/python3.13/site-packages/pytest/__init__.py", line 6, in <module>
+    from _pytest.assertion import register_assert_rewrite
+  File "/opt/conda/envs/55e4812ac1d54862a06b1b82a861a266/lib/python3.13/site-packages/_pytest/assertion/__init__.py", line 9, in <module>
+    from _pytest.assertion import rewrite
+  File "/opt/conda/envs/55e4812ac1d54862a06b1b82a861a266/lib/python3.13/site-packages/_pytest/assertion/rewrite.py", line 22, in <module>
+    from _pytest._io.saferepr import saferepr
+  File "/opt/conda/envs/55e4812ac1d54862a06b1b82a861a266/lib/python3.13/site-packages/_pytest/_io/__init__.py", line 4, in <module>
+    from py.io import TerminalWriter as BaseTerminalWriter  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ImportError: cannot import name 'TerminalWriter' from 'py.io' (unknown location)

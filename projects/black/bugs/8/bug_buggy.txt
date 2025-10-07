@@ -60,15 +60,17 @@ file_input
 Actual tree:
 Cannot parse: 11:4:     ,
 ======================================================================
-FAIL: test_comments7 (tests.test_black.BlackTestCase)
+FAIL: test_comments7 (tests.test_black.BlackTestCase.test_comments7)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/opt/conda/envs/6ba0b304d0c7093a86682761b7bcdeb8/lib/python3.8/unittest/mock.py", line 1325, in patched
+  File "/opt/conda/envs/8d62cef55737b07191aae40a2e0c4f8d/lib/python3.13/unittest/mock.py", line 1426, in patched
     return func(*newargs, **newkeywargs)
   File "/home/user/BugsInPy/temp/projects/black/tests/test_black.py", line 395, in test_comments7
     self.assertFormatEqual(expected, actual)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
   File "/home/user/BugsInPy/temp/projects/black/tests/test_black.py", line 159, in assertFormatEqual
     self.assertEqual(expected, actual)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
 AssertionError: 'from[181 chars]ES,\n)\n\n\nfrom .config import (\n    Any,\n [179 chars]n)\n' != 'from[181 chars]ES,\n    ,\n)\n\n\nfrom .config import (\n    [192 chars]n)\n'
   from .config import (
       Any,
@@ -101,6 +103,6 @@ AssertionError: 'from[181 chars]ES,\n)\n\n\nfrom .config import (\n    Any,\n [1
 
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.020s
+Ran 1 test in 0.003s
 
 FAILED (failures=1)

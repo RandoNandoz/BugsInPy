@@ -4,10 +4,10 @@ RUN EVERY COMMAND
 
 
 ======================================================================
-ERROR: test_python2_print_function (tests.test_black.BlackTestCase)
+ERROR: test_python2_print_function (tests.test_black.BlackTestCase.test_python2_print_function)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/opt/conda/envs/aec4dc0199f1038f500bf70b52d8047b/lib/python3.8/unittest/mock.py", line 1325, in patched
+  File "/opt/conda/envs/8c23e2e35ee475e291abacb9eaa63105/lib/python3.13/unittest/mock.py", line 1426, in patched
     return func(*newargs, **newkeywargs)
   File "/home/user/BugsInPy/temp/projects/black/tests/test_black.py", line 468, in test_python2_print_function
     actual = fs(source, mode=mode)
@@ -18,6 +18,6 @@ Traceback (most recent call last):
 black.InvalidInput: Cannot parse: 6:13: print(a, file=sys.stderr)
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.001s
+Ran 1 test in 0.002s
 
 FAILED (errors=1)

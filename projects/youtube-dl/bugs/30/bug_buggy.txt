@@ -3,23 +3,41 @@ RUN EVERY COMMAND
 0
 
 
+/home/user/BugsInPy/temp/projects/youtube-dl/test/test_YoutubeDL.py:465: SyntaxWarning: invalid escape sequence '\s'
+  }), '^\s*10k$')
+/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/utils.py:323: SyntaxWarning: invalid escape sequence '\.'
+  path_part if path_part in ['.', '..'] else re.sub('(?:[/<>:"\\|\\\\?\\*]|\.$)', '#', path_part)
+/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/utils.py:830: SyntaxWarning: invalid escape sequence '\d'
+  match = re.match('(now|today)(?P<sign>[+-])(?P<time>\d+)(?P<unit>day|week|month|year)(s)?', date_str)
 ======================================================================
-ERROR: test_format_filtering (test.test_YoutubeDL.TestFormatSelection)
+ERROR: test_YoutubeDL (unittest.loader._FailedTest.test_YoutubeDL)
 ----------------------------------------------------------------------
+ImportError: Failed to import test module: test_YoutubeDL
 Traceback (most recent call last):
-  File "/home/user/BugsInPy/temp/projects/youtube-dl/test/test_YoutubeDL.py", line 367, in test_format_filtering
-    ydl.process_ie_result(info_dict)
-  File "/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/YoutubeDL.py", line 713, in process_ie_result
-    return self.process_video_result(ie_result, download=download)
-  File "/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/YoutubeDL.py", line 1272, in process_video_result
-    formats_to_download = list(format_selector(formats))
-  File "/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/YoutubeDL.py", line 990, in selector_function
-    for format in f(formats):
-  File "/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/YoutubeDL.py", line 1021, in selector_function
-    yield formats[format_idx]
-IndexError: list index out of range
+  File "/opt/conda/envs/86e0ad51c7b4d744bd8aca2a61edd295/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/user/BugsInPy/temp/projects/youtube-dl/test/test_YoutubeDL.py", line 13, in <module>
+    from test.helper import FakeYDL, assertRegexpMatches
+  File "/home/user/BugsInPy/temp/projects/youtube-dl/test/helper.py", line 12, in <module>
+    import youtube_dl.extractor
+  File "/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/__init__.py", line 16, in <module>
+    from .options import (
+        parseOpts,
+    )
+  File "/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/options.py", line 8, in <module>
+    from .downloader.external import list_external_downloaders
+  File "/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/downloader/__init__.py", line 3, in <module>
+    from .common import FileDownloader
+  File "/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/downloader/common.py", line 9, in <module>
+    from ..utils import (
+    ...<4 lines>...
+    )
+  File "/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/utils.py", line 22, in <module>
+    import pipes
+ModuleNotFoundError: No module named 'pipes'
+
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.159s
+Ran 1 test in 0.000s
 
 FAILED (errors=1)

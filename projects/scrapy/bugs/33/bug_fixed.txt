@@ -6,17 +6,27 @@ RUN EVERY COMMAND
 
 
 ======================================================================
-ERROR: test_pipeline_media (unittest.loader._FailedTest)
+ERROR: test_pipeline_media (unittest.loader._FailedTest.test_pipeline_media)
 ----------------------------------------------------------------------
 ImportError: Failed to import test module: test_pipeline_media
 Traceback (most recent call last):
-  File "/opt/conda/envs/15f0149b1fbf715d94535d380cb72343/lib/python3.8/unittest/loader.py", line 154, in loadTestsFromName
+  File "/opt/conda/envs/dc92a270b5fca5148bc77c80b20b5529/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
     module = __import__(module_name)
-  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_pipeline_media.py", line 11, in <module>
-    from scrapy.pipelines.media import MediaPipeline
-  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/pipelines/media.py", line 11, in <module>
-    from scrapy.utils.log import failure_to_exc_info
-ImportError: cannot import name 'failure_to_exc_info' from 'scrapy.utils.log' (/home/user/BugsInPy/temp/projects/scrapy/scrapy/utils/log.py)
+  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_pipeline_media.py", line 8, in <module>
+    from scrapy.http import Request, Response
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/__init__.py", line 48, in <module>
+    from scrapy.spiders import Spider
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/spiders/__init__.py", line 10, in <module>
+    from scrapy.http import Request
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/http/__init__.py", line 10, in <module>
+    from scrapy.http.request import Request
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/http/request/__init__.py", line 8, in <module>
+    from w3lib.url import safe_url_string
+  File "/opt/conda/envs/dc92a270b5fca5148bc77c80b20b5529/lib/python3.13/site-packages/w3lib/url.py", line 14, in <module>
+    from six.moves.urllib.parse import (urljoin, urlsplit, urlunsplit,
+    ...<2 lines>...
+                                        ParseResult, unquote, urlunparse)
+ModuleNotFoundError: No module named 'six.moves'
 
 
 ----------------------------------------------------------------------
@@ -28,15 +38,30 @@ RUN EVERY COMMAND
 python -m unittest -q tests.test_pipeline_media.BaseMediaPipelineTestCase.test_default_item_completed
 
 ======================================================================
-ERROR: test_utils_log (unittest.loader._FailedTest)
+ERROR: test_utils_log (unittest.loader._FailedTest.test_utils_log)
 ----------------------------------------------------------------------
 ImportError: Failed to import test module: test_utils_log
 Traceback (most recent call last):
-  File "/opt/conda/envs/15f0149b1fbf715d94535d380cb72343/lib/python3.8/unittest/loader.py", line 154, in loadTestsFromName
+  File "/opt/conda/envs/dc92a270b5fca5148bc77c80b20b5529/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
     module = __import__(module_name)
   File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_utils_log.py", line 10, in <module>
     from scrapy.utils.log import (failure_to_exc_info, TopLevelFormatter,
-ImportError: cannot import name 'failure_to_exc_info' from 'scrapy.utils.log' (/home/user/BugsInPy/temp/projects/scrapy/scrapy/utils/log.py)
+                                  LogCounterHandler, StreamLogger)
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/utils/log.py", line 12, in <module>
+    import scrapy
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/__init__.py", line 48, in <module>
+    from scrapy.spiders import Spider
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/spiders/__init__.py", line 10, in <module>
+    from scrapy.http import Request
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/http/__init__.py", line 10, in <module>
+    from scrapy.http.request import Request
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/http/request/__init__.py", line 8, in <module>
+    from w3lib.url import safe_url_string
+  File "/opt/conda/envs/dc92a270b5fca5148bc77c80b20b5529/lib/python3.13/site-packages/w3lib/url.py", line 14, in <module>
+    from six.moves.urllib.parse import (urljoin, urlsplit, urlunsplit,
+    ...<2 lines>...
+                                        ParseResult, unquote, urlunparse)
+ModuleNotFoundError: No module named 'six.moves'
 
 
 ----------------------------------------------------------------------
@@ -48,15 +73,30 @@ RUN EVERY COMMAND
 python -m unittest -q tests.test_utils_log.FailureToExcInfoTest.test_failure
 
 ======================================================================
-ERROR: test_utils_log (unittest.loader._FailedTest)
+ERROR: test_utils_log (unittest.loader._FailedTest.test_utils_log)
 ----------------------------------------------------------------------
 ImportError: Failed to import test module: test_utils_log
 Traceback (most recent call last):
-  File "/opt/conda/envs/15f0149b1fbf715d94535d380cb72343/lib/python3.8/unittest/loader.py", line 154, in loadTestsFromName
+  File "/opt/conda/envs/dc92a270b5fca5148bc77c80b20b5529/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
     module = __import__(module_name)
   File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_utils_log.py", line 10, in <module>
     from scrapy.utils.log import (failure_to_exc_info, TopLevelFormatter,
-ImportError: cannot import name 'failure_to_exc_info' from 'scrapy.utils.log' (/home/user/BugsInPy/temp/projects/scrapy/scrapy/utils/log.py)
+                                  LogCounterHandler, StreamLogger)
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/utils/log.py", line 12, in <module>
+    import scrapy
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/__init__.py", line 48, in <module>
+    from scrapy.spiders import Spider
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/spiders/__init__.py", line 10, in <module>
+    from scrapy.http import Request
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/http/__init__.py", line 10, in <module>
+    from scrapy.http.request import Request
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/http/request/__init__.py", line 8, in <module>
+    from w3lib.url import safe_url_string
+  File "/opt/conda/envs/dc92a270b5fca5148bc77c80b20b5529/lib/python3.13/site-packages/w3lib/url.py", line 14, in <module>
+    from six.moves.urllib.parse import (urljoin, urlsplit, urlunsplit,
+    ...<2 lines>...
+                                        ParseResult, unquote, urlunparse)
+ModuleNotFoundError: No module named 'six.moves'
 
 
 ----------------------------------------------------------------------

@@ -4,18 +4,20 @@ RUN EVERY COMMAND
 
 
 ======================================================================
-ERROR: test_function_trailing_comma (tests.test_black.BlackTestCase)
+ERROR: test_black (unittest.loader._FailedTest.test_black)
 ----------------------------------------------------------------------
+ImportError: Failed to import test module: test_black
 Traceback (most recent call last):
-  File "/opt/conda/envs/ec2960e027b850ea197b3f2b8fc7f7ea/lib/python3.8/unittest/mock.py", line 1325, in patched
-    return func(*newargs, **newkeywargs)
-  File "/home/user/BugsInPy/temp/projects/black/tests/test_black.py", line 269, in test_function_trailing_comma
-    source, expected = read_data("function_trailing_comma")
-  File "/home/user/BugsInPy/temp/projects/black/tests/test_black.py", line 64, in read_data
-    with open(base_dir / name, "r", encoding="utf8") as test:
-FileNotFoundError: [Errno 2] No such file or directory: '/home/user/BugsInPy/temp/projects/black/tests/data/function_trailing_comma.py'
+  File "/opt/conda/envs/861e0cc67a909c6ed40c3630ca4e755c/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/user/BugsInPy/temp/projects/black/tests/test_black.py", line 30, in <module>
+    import black
+  File "/home/user/BugsInPy/temp/projects/black/black.py", line 44, in <module>
+    from typed_ast import ast3, ast27
+ModuleNotFoundError: No module named 'typed_ast'
+
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.018s
+Ran 1 test in 0.000s
 
 FAILED (errors=1)

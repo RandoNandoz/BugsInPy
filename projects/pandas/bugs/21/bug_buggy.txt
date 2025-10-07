@@ -3,74 +3,16 @@ RUN EVERY COMMAND
 0
 
 
-============================= test session starts ==============================
-platform linux -- Python 3.8.3, pytest-5.4.2, py-1.8.1, pluggy-0.13.1
-rootdir: /home/user/BugsInPy/temp/projects/pandas, inifile: setup.cfg
-plugins: hypothesis-5.15.1
-collected 4 items
-
-pandas/tests/series/indexing/test_getitem.py .FFF                        [100%]
-
-=================================== FAILURES ===================================
-___________ TestSeriesGetitemListLike.test_getitem_no_matches[array] ___________
-
-self = <pandas.tests.series.indexing.test_getitem.TestSeriesGetitemListLike object at 0x7f37961e5910>
-box = <built-in function array>
-
-    @pytest.mark.parametrize("box", [list, np.array, pd.Index, pd.Series])
-    def test_getitem_no_matches(self, box):
-        # GH#33462 we expect the same behavior for list/ndarray/Index/Series
-        ser = Series(["A", "B"])
-    
-        key = Series(["C"], dtype=object)
-        key = box(key)
-    
-        msg = r"None of \[Index\(\['C'\], dtype='object'\)\] are in the \[index\]"
-        with pytest.raises(KeyError, match=msg):
->           ser[key]
-E           Failed: DID NOT RAISE <class 'KeyError'>
-
-pandas/tests/series/indexing/test_getitem.py:91: Failed
-___________ TestSeriesGetitemListLike.test_getitem_no_matches[Index] ___________
-
-self = <pandas.tests.series.indexing.test_getitem.TestSeriesGetitemListLike object at 0x7f3785f8eeb0>
-box = <class 'pandas.core.indexes.base.Index'>
-
-    @pytest.mark.parametrize("box", [list, np.array, pd.Index, pd.Series])
-    def test_getitem_no_matches(self, box):
-        # GH#33462 we expect the same behavior for list/ndarray/Index/Series
-        ser = Series(["A", "B"])
-    
-        key = Series(["C"], dtype=object)
-        key = box(key)
-    
-        msg = r"None of \[Index\(\['C'\], dtype='object'\)\] are in the \[index\]"
-        with pytest.raises(KeyError, match=msg):
->           ser[key]
-E           Failed: DID NOT RAISE <class 'KeyError'>
-
-pandas/tests/series/indexing/test_getitem.py:91: Failed
-__________ TestSeriesGetitemListLike.test_getitem_no_matches[Series] ___________
-
-self = <pandas.tests.series.indexing.test_getitem.TestSeriesGetitemListLike object at 0x7f3785f88df0>
-box = <class 'pandas.core.series.Series'>
-
-    @pytest.mark.parametrize("box", [list, np.array, pd.Index, pd.Series])
-    def test_getitem_no_matches(self, box):
-        # GH#33462 we expect the same behavior for list/ndarray/Index/Series
-        ser = Series(["A", "B"])
-    
-        key = Series(["C"], dtype=object)
-        key = box(key)
-    
-        msg = r"None of \[Index\(\['C'\], dtype='object'\)\] are in the \[index\]"
-        with pytest.raises(KeyError, match=msg):
->           ser[key]
-E           Failed: DID NOT RAISE <class 'KeyError'>
-
-pandas/tests/series/indexing/test_getitem.py:91: Failed
-=========================== short test summary info ============================
-FAILED pandas/tests/series/indexing/test_getitem.py::TestSeriesGetitemListLike::test_getitem_no_matches[array]
-FAILED pandas/tests/series/indexing/test_getitem.py::TestSeriesGetitemListLike::test_getitem_no_matches[Index]
-FAILED pandas/tests/series/indexing/test_getitem.py::TestSeriesGetitemListLike::test_getitem_no_matches[Series]
-========================= 3 failed, 1 passed in 0.11s ==========================
+Traceback (most recent call last):
+  File "/opt/conda/envs/006927051636c4b459c741d4a0e019a5/bin/pytest", line 3, in <module>
+    from pytest import main
+  File "/opt/conda/envs/006927051636c4b459c741d4a0e019a5/lib/python3.13/site-packages/pytest/__init__.py", line 6, in <module>
+    from _pytest.assertion import register_assert_rewrite
+  File "/opt/conda/envs/006927051636c4b459c741d4a0e019a5/lib/python3.13/site-packages/_pytest/assertion/__init__.py", line 9, in <module>
+    from _pytest.assertion import rewrite
+  File "/opt/conda/envs/006927051636c4b459c741d4a0e019a5/lib/python3.13/site-packages/_pytest/assertion/rewrite.py", line 22, in <module>
+    from _pytest._io.saferepr import saferepr
+  File "/opt/conda/envs/006927051636c4b459c741d4a0e019a5/lib/python3.13/site-packages/_pytest/_io/__init__.py", line 4, in <module>
+    from py.io import TerminalWriter as BaseTerminalWriter  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ImportError: cannot import name 'TerminalWriter' from 'py.io' (unknown location)

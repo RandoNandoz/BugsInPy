@@ -3,17 +3,16 @@ RUN EVERY COMMAND
 0
 
 
-============================= test session starts ==============================
-platform linux -- Python 3.8.3, pytest-7.3.1, pluggy-1.0.0
-rootdir: /home/user/BugsInPy/temp/projects/luigi
-collected 1 item
-
-test/file_test.py .                                                      [100%]
-
-=============================== warnings summary ===============================
-../../../../../../opt/conda/envs/4f43cca63d3f39395449f325513f7859/lib/python3.8/site-packages/luigi-2.1.1-py3.8.egg/luigi/parameter.py:28
-  /opt/conda/envs/4f43cca63d3f39395449f325513f7859/lib/python3.8/site-packages/luigi-2.1.1-py3.8.egg/luigi/parameter.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.9 it will stop working
-    from collections import OrderedDict, Mapping
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-========================= 1 passed, 1 warning in 0.03s =========================
+Traceback (most recent call last):
+  File "/opt/conda/envs/01c3f27114a0605157e5935cd8d3347e/bin/pytest", line 3, in <module>
+    from pytest import main
+  File "/opt/conda/envs/01c3f27114a0605157e5935cd8d3347e/lib/python3.13/site-packages/pytest/__init__.py", line 6, in <module>
+    from _pytest.assertion import register_assert_rewrite
+  File "/opt/conda/envs/01c3f27114a0605157e5935cd8d3347e/lib/python3.13/site-packages/_pytest/assertion/__init__.py", line 9, in <module>
+    from _pytest.assertion import rewrite
+  File "/opt/conda/envs/01c3f27114a0605157e5935cd8d3347e/lib/python3.13/site-packages/_pytest/assertion/rewrite.py", line 22, in <module>
+    from _pytest._io.saferepr import saferepr
+  File "/opt/conda/envs/01c3f27114a0605157e5935cd8d3347e/lib/python3.13/site-packages/_pytest/_io/__init__.py", line 4, in <module>
+    from py.io import TerminalWriter as BaseTerminalWriter  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ImportError: cannot import name 'TerminalWriter' from 'py.io' (unknown location)

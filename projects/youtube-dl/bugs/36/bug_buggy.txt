@@ -3,15 +3,29 @@ RUN EVERY COMMAND
 0
 
 
+/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/utils.py:873: SyntaxWarning: invalid escape sequence '\d'
+  match = re.match('(now|today)(?P<sign>[+-])(?P<time>\d+)(?P<unit>day|week|month|year)(s)?', date_str)
 ======================================================================
-FAIL: test_facebook_matching (test.test_all_urls.TestAllURLsMatching)
+ERROR: test_all_urls (unittest.loader._FailedTest.test_all_urls)
 ----------------------------------------------------------------------
+ImportError: Failed to import test module: test_all_urls
 Traceback (most recent call last):
-  File "/home/user/BugsInPy/temp/projects/youtube-dl/test/test_all_urls.py", line 102, in test_facebook_matching
-    self.assertTrue(FacebookIE.suitable('https://www.facebook.com/cindyweather?fref=ts#!/photo.php?v=10152183998945793'))
-AssertionError: False is not true
+  File "/opt/conda/envs/68b329da9893e34099c7d8ad5cb9c940/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/user/BugsInPy/temp/projects/youtube-dl/test/test_all_urls.py", line 12, in <module>
+    from test.helper import gettestcases
+  File "/home/user/BugsInPy/temp/projects/youtube-dl/test/helper.py", line 10, in <module>
+    import youtube_dl.extractor
+  File "/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/__init__.py", line 86, in <module>
+    from .utils import (
+    ...<15 lines>...
+    )
+  File "/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/utils.py", line 19, in <module>
+    import pipes
+ModuleNotFoundError: No module named 'pipes'
+
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.001s
+Ran 1 test in 0.000s
 
-FAILED (failures=1)
+FAILED (errors=1)

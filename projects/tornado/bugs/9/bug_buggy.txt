@@ -3,17 +3,33 @@ RUN EVERY COMMAND
 0
 
 
-======================================================================
-ERROR: test_url_concat_none_params (tornado.test.httputil_test.TestUrlConcat)
-----------------------------------------------------------------------
+/home/user/BugsInPy/temp/projects/tornado/tornado/util.py:249: SyntaxWarning: invalid escape sequence '\d'
+  ``\d`` cannot be unescaped).
 Traceback (most recent call last):
-  File "/home/user/BugsInPy/temp/projects/tornado/tornado/test/httputil_test.py", line 72, in test_url_concat_none_params
-    None,
-  File "/home/user/BugsInPy/temp/projects/tornado/tornado/httputil.py", line 616, in url_concat
-    raise TypeError(err)
-TypeError: 'args' parameter should be dict, list or tuple. Not <class 'NoneType'>
-
-----------------------------------------------------------------------
-Ran 1 test in 0.000s
-
-FAILED (errors=1)
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/opt/conda/envs/68b329da9893e34099c7d8ad5cb9c940/lib/python3.13/unittest/__main__.py", line 18, in <module>
+    main(module=None)
+    ~~~~^^^^^^^^^^^^^
+  File "/opt/conda/envs/68b329da9893e34099c7d8ad5cb9c940/lib/python3.13/unittest/main.py", line 103, in __init__
+    self.parseArgs(argv)
+    ~~~~~~~~~~~~~~^^^^^^
+  File "/opt/conda/envs/68b329da9893e34099c7d8ad5cb9c940/lib/python3.13/unittest/main.py", line 142, in parseArgs
+    self.createTests()
+    ~~~~~~~~~~~~~~~~^^
+  File "/opt/conda/envs/68b329da9893e34099c7d8ad5cb9c940/lib/python3.13/unittest/main.py", line 153, in createTests
+    self.test = self.testLoader.loadTestsFromNames(self.testNames,
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+                                                   self.module)
+                                                   ^^^^^^^^^^^^
+  File "/opt/conda/envs/68b329da9893e34099c7d8ad5cb9c940/lib/python3.13/unittest/loader.py", line 207, in loadTestsFromNames
+    suites = [self.loadTestsFromName(name, module) for name in names]
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/opt/conda/envs/68b329da9893e34099c7d8ad5cb9c940/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/user/BugsInPy/temp/projects/tornado/tornado/test/httputil_test.py", line 6, in <module>
+    from tornado.httputil import url_concat, parse_multipart_form_data, HTTPHeaders, format_timestamp, HTTPServerRequest, parse_request_start_line, parse_cookie
+  File "/home/user/BugsInPy/temp/projects/tornado/tornado/httputil.py", line 106, in <module>
+    class HTTPHeaders(collections.MutableMapping):
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'collections' has no attribute 'MutableMapping'

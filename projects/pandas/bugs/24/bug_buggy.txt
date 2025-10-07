@@ -3,36 +3,16 @@ RUN EVERY COMMAND
 0
 
 
-============================= test session starts ==============================
-platform linux -- Python 3.8.3, pytest-5.4.2, py-1.8.1, pluggy-0.13.1
-rootdir: /home/user/BugsInPy/temp/projects/pandas, inifile: setup.cfg
-plugins: hypothesis-5.15.1
-collected 1 item
-
-pandas/tests/indexes/datetimes/test_timezones.py F                       [100%]
-
-=================================== FAILURES ===================================
-______________________ test_tz_localize_invalidates_freq _______________________
-
-    def test_tz_localize_invalidates_freq():
-        # we only preserve freq in unambiguous cases
-    
-        # if localized to US/Eastern, this crosses a DST transition
-        dti = date_range("2014-03-08 23:00", "2014-03-09 09:00", freq="H")
-        assert dti.freq == "H"
-    
-        result = dti.tz_localize(None)  # no-op
-        assert result.freq == "H"
-    
-        result = dti.tz_localize("UTC")  # unambiguous freq preservation
-        assert result.freq == "H"
-    
-        result = dti.tz_localize("US/Eastern", nonexistent="shift_forward")
->       assert result.freq is None
-E       AssertionError: assert <Hour> is None
-E        +  where <Hour> = DatetimeIndex(['2014-03-08 23:00:00-05:00', '2014-03-09 00:00:00-05:00',\n               '2014-03-09 01:00:00-05:00', '...:00:00-04:00',\n               '2014-03-09 09:00:00-04:00'],\n              dtype='datetime64[ns, US/Eastern]', freq='H').freq
-
-pandas/tests/indexes/datetimes/test_timezones.py:1180: AssertionError
-=========================== short test summary info ============================
-FAILED pandas/tests/indexes/datetimes/test_timezones.py::test_tz_localize_invalidates_freq
-============================== 1 failed in 0.17s ===============================
+Traceback (most recent call last):
+  File "/opt/conda/envs/cc433eb4038a833285ab6425bcfc2d91/bin/pytest", line 3, in <module>
+    from pytest import main
+  File "/opt/conda/envs/cc433eb4038a833285ab6425bcfc2d91/lib/python3.13/site-packages/pytest/__init__.py", line 6, in <module>
+    from _pytest.assertion import register_assert_rewrite
+  File "/opt/conda/envs/cc433eb4038a833285ab6425bcfc2d91/lib/python3.13/site-packages/_pytest/assertion/__init__.py", line 9, in <module>
+    from _pytest.assertion import rewrite
+  File "/opt/conda/envs/cc433eb4038a833285ab6425bcfc2d91/lib/python3.13/site-packages/_pytest/assertion/rewrite.py", line 22, in <module>
+    from _pytest._io.saferepr import saferepr
+  File "/opt/conda/envs/cc433eb4038a833285ab6425bcfc2d91/lib/python3.13/site-packages/_pytest/_io/__init__.py", line 4, in <module>
+    from py.io import TerminalWriter as BaseTerminalWriter  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ImportError: cannot import name 'TerminalWriter' from 'py.io' (unknown location)

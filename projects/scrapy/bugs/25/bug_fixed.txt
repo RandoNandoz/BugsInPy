@@ -4,19 +4,18 @@ RUN EVERY COMMAND
 
 
 ======================================================================
-FAIL: test_html_base_form_action (tests.test_http_request.FormRequestTest)
+ERROR: test_http_request (unittest.loader._FailedTest.test_http_request)
 ----------------------------------------------------------------------
+ImportError: Failed to import test module: test_http_request
 Traceback (most recent call last):
-  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_http_request.py", line 820, in test_html_base_form_action
-    self.assertEqual(req.url, 'http://b.com/test_form')
-AssertionError: 'http://a.com/test_form' != 'http://b.com/test_form'
-- http://a.com/test_form
-?        ^
-+ http://b.com/test_form
-?        ^
+  File "/opt/conda/envs/dc92a270b5fca5148bc77c80b20b5529/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_http_request.py", line 1, in <module>
+    import cgi
+ModuleNotFoundError: No module named 'cgi'
 
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.002s
+Ran 1 test in 0.000s
 
-FAILED (failures=1)
+FAILED (errors=1)

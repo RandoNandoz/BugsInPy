@@ -3,9 +3,21 @@ RUN EVERY COMMAND
 0
 
 
-/home/user/BugsInPy/temp/projects/scrapy/scrapy/core/downloader/handlers/http11.py:147: DeprecationWarning: <scrapy.core.downloader.contextfactory.ScrapyClientContextFactory object at 0x7ff3bb503d30> was passed as the HTTPS policy for an Agent, but it does not provide IPolicyForHTTPS.  Since Twisted 14.0, you must pass a provider of IPolicyForHTTPS.
-  super(TunnelingAgent, self).__init__(reactor, contextFactory,
+======================================================================
+ERROR: test_downloader_handlers (unittest.loader._FailedTest.test_downloader_handlers)
 ----------------------------------------------------------------------
-Ran 1 test in 0.204s
+ImportError: Failed to import test module: test_downloader_handlers
+Traceback (most recent call last):
+  File "/opt/conda/envs/dc92a270b5fca5148bc77c80b20b5529/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_downloader_handlers.py", line 9, in <module>
+    from twisted.web.test.test_webclient import ForeverTakingResource, \
+            NoLengthResource, HostHeaderResource, \
+            PayloadResource, BrokenDownloadResource
+ImportError: cannot import name 'ForeverTakingResource' from 'twisted.web.test.test_webclient' (/opt/conda/envs/dc92a270b5fca5148bc77c80b20b5529/lib/python3.13/site-packages/twisted/web/test/test_webclient.py)
 
-OK
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

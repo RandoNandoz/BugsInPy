@@ -68,13 +68,15 @@ file_input
   ENDMARKER ''
 /file_input
 ======================================================================
-FAIL: test_comment_indentation (tests.test_black.BlackTestCase)
+FAIL: test_comment_indentation (tests.test_black.BlackTestCase.test_comment_indentation)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
   File "/home/user/BugsInPy/temp/projects/black/tests/test_black.py", line 517, in test_comment_indentation
     self.assertFormatEqual(fs(contents_tab), contents_spc)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/user/BugsInPy/temp/projects/black/tests/test_black.py", line 156, in assertFormatEqual
     self.assertEqual(expected, actual)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
 AssertionError: 'if 1:\n    if 2:\n        pass\n        # comment\n    pass\n' != 'if 1:\n    if 2:\n        pass\n    # comment\n    pass\n'
   if 1:
       if 2:
@@ -86,6 +88,6 @@ AssertionError: 'if 1:\n    if 2:\n        pass\n        # comment\n    pass\n' 
 
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.034s
+Ran 1 test in 0.002s
 
 FAILED (failures=1)

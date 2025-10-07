@@ -3,29 +3,13 @@ RUN EVERY COMMAND
 0
 
 
-============================= test session starts ==============================
-platform linux -- Python 3.7.0, pytest-3.10.1, py-1.8.1, pluggy-0.13.1
-benchmark: 3.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
-rootdir: /home/user/BugsInPy/temp/projects/thefuck, inifile:
-plugins: mock-3.1.0, benchmark-3.2.3, docker-pexpect-0.9
-collected 1 item
-
-tests/rules/test_git_push.py F                                           [100%]
-
-=================================== FAILURES ===================================
-_____________________________ test_get_new_command _____________________________
-
-stderr = 'fatal: The current branch master has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream origin master\n\n'
-
-    def test_get_new_command(stderr):
-        assert get_new_command(Command('git push', stderr=stderr))\
-            == "git push --set-upstream origin master"
->       assert get_new_command(Command('git push -u origin', stderr=stderr))\
-            == "git push --set-upstream origin master"
-E       AssertionError: assert 'git push --s...ter -u origin' == 'git push --se...origin master'
-E         - git push --set-upstream origin master -u origin
-E         ?                                      ----------
-E         + git push --set-upstream origin master
-
-tests/rules/test_git_push.py:26: AssertionError
-=========================== 1 failed in 0.18 seconds ===========================
+Traceback (most recent call last):
+  File "/opt/conda/envs/d7836c04c05b886780186610a4ad0ebc/bin/pytest", line 3, in <module>
+    from pytest import main
+  File "/opt/conda/envs/d7836c04c05b886780186610a4ad0ebc/lib/python3.13/site-packages/pytest.py", line 7, in <module>
+    from _pytest.assertion import register_assert_rewrite
+  File "/opt/conda/envs/d7836c04c05b886780186610a4ad0ebc/lib/python3.13/site-packages/_pytest/assertion/__init__.py", line 12, in <module>
+    from _pytest.assertion import rewrite
+  File "/opt/conda/envs/d7836c04c05b886780186610a4ad0ebc/lib/python3.13/site-packages/_pytest/assertion/rewrite.py", line 8, in <module>
+    import imp
+ModuleNotFoundError: No module named 'imp'

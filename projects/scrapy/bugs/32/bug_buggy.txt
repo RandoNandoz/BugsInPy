@@ -4,18 +4,30 @@ RUN EVERY COMMAND
 
 
 ======================================================================
-ERROR: test_crawler_process_accepts_dict (tests.test_crawler.CrawlerProcessTest)
+ERROR: test_crawler (unittest.loader._FailedTest.test_crawler)
 ----------------------------------------------------------------------
+ImportError: Failed to import test module: test_crawler
 Traceback (most recent call last):
-  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_crawler.py", line 110, in test_crawler_process_accepts_dict
-    runner = CrawlerProcess({'foo': 'bar'})
-  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/crawler.py", line 213, in __init__
-    log_scrapy_info(settings)
-  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/utils/log.py", line 108, in log_scrapy_info
-    {'version': scrapy.__version__, 'bot': settings['BOT_NAME']})
-KeyError: 'BOT_NAME'
+  File "/opt/conda/envs/dc92a270b5fca5148bc77c80b20b5529/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_crawler.py", line 4, in <module>
+    from scrapy.crawler import Crawler, CrawlerRunner, CrawlerProcess
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/__init__.py", line 48, in <module>
+    from scrapy.spiders import Spider
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/spiders/__init__.py", line 10, in <module>
+    from scrapy.http import Request
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/http/__init__.py", line 10, in <module>
+    from scrapy.http.request import Request
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/http/request/__init__.py", line 8, in <module>
+    from w3lib.url import safe_url_string
+  File "/opt/conda/envs/dc92a270b5fca5148bc77c80b20b5529/lib/python3.13/site-packages/w3lib/url.py", line 14, in <module>
+    from six.moves.urllib.parse import (urljoin, urlsplit, urlunsplit,
+    ...<2 lines>...
+                                        ParseResult, unquote, urlunparse)
+ModuleNotFoundError: No module named 'six.moves'
+
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.002s
+Ran 1 test in 0.000s
 
 FAILED (errors=1)

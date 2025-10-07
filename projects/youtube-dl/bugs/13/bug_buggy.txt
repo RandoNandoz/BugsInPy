@@ -4,11 +4,12 @@ RUN EVERY COMMAND
 
 
 ======================================================================
-FAIL: test_urljoin (test.test_utils.TestUtil)
+FAIL: test_urljoin (test.test_utils.TestUtil.test_urljoin)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
   File "/home/user/BugsInPy/temp/projects/youtube-dl/test/test_utils.py", line 511, in test_urljoin
     self.assertEqual(urljoin(None, 'rtmp://foo.de'), 'rtmp://foo.de')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: None != 'rtmp://foo.de'
 
 ----------------------------------------------------------------------

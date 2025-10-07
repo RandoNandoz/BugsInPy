@@ -3,12 +3,16 @@ RUN EVERY COMMAND
 0
 
 
-============================= test session starts ==============================
-platform linux -- Python 3.8.3, pytest-5.4.3, py-1.8.1, pluggy-0.13.1
-rootdir: /home/user/BugsInPy/temp/projects/pandas, inifile: setup.cfg
-plugins: hypothesis-5.16.0
-collected 1 item
-
-pandas/tests/indexes/datetimes/test_partial_slicing.py .                 [100%]
-
-============================== 1 passed in 0.03s ===============================
+Traceback (most recent call last):
+  File "/opt/conda/envs/03b1c63db7bcc0cd63396eda3991673e/bin/pytest", line 3, in <module>
+    from pytest import main
+  File "/opt/conda/envs/03b1c63db7bcc0cd63396eda3991673e/lib/python3.13/site-packages/pytest/__init__.py", line 6, in <module>
+    from _pytest.assertion import register_assert_rewrite
+  File "/opt/conda/envs/03b1c63db7bcc0cd63396eda3991673e/lib/python3.13/site-packages/_pytest/assertion/__init__.py", line 9, in <module>
+    from _pytest.assertion import rewrite
+  File "/opt/conda/envs/03b1c63db7bcc0cd63396eda3991673e/lib/python3.13/site-packages/_pytest/assertion/rewrite.py", line 22, in <module>
+    from _pytest._io.saferepr import saferepr
+  File "/opt/conda/envs/03b1c63db7bcc0cd63396eda3991673e/lib/python3.13/site-packages/_pytest/_io/__init__.py", line 4, in <module>
+    from py.io import TerminalWriter as BaseTerminalWriter  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ImportError: cannot import name 'TerminalWriter' from 'py.io' (unknown location)

@@ -6,19 +6,31 @@ RUN EVERY COMMAND
 
 
 ======================================================================
-ERROR: test_metaclass_with_fields_attribute (tests.test_item.ItemTest)
+ERROR: test_item (unittest.loader._FailedTest.test_item)
 ----------------------------------------------------------------------
+ImportError: Failed to import test module: test_item
 Traceback (most recent call last):
-  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_item.py", line 127, in test_metaclass_with_fields_attribute
-    item = TestItem(new=u'New')
-  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/item.py", line 52, in __init__
-    self[k] = v
-  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/item.py", line 61, in __setitem__
-    raise KeyError("%s does not support field: %s" %
-KeyError: 'TestItem does not support field: new'
+  File "/opt/conda/envs/dc92a270b5fca5148bc77c80b20b5529/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_item.py", line 3, in <module>
+    from scrapy.item import Item, Field
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/__init__.py", line 48, in <module>
+    from scrapy.spider import Spider
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/spider.py", line 10, in <module>
+    from scrapy.http import Request
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/http/__init__.py", line 10, in <module>
+    from scrapy.http.request import Request
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/http/request/__init__.py", line 8, in <module>
+    from w3lib.url import safe_url_string
+  File "/opt/conda/envs/dc92a270b5fca5148bc77c80b20b5529/lib/python3.13/site-packages/w3lib/url.py", line 14, in <module>
+    from six.moves.urllib.parse import (urljoin, urlsplit, urlunsplit,
+    ...<2 lines>...
+                                        ParseResult, unquote, urlunparse)
+ModuleNotFoundError: No module named 'six.moves'
+
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.001s
+Ran 1 test in 0.000s
 
 FAILED (errors=1)
 RUN EVERY COMMAND
@@ -26,19 +38,31 @@ RUN EVERY COMMAND
 python -m unittest -q tests.test_item.ItemTest.test_metaclass_with_fields_attribute
 
 ======================================================================
-ERROR: test_metaclass_multiple_inheritance_simple (tests.test_item.ItemTest)
+ERROR: test_item (unittest.loader._FailedTest.test_item)
 ----------------------------------------------------------------------
+ImportError: Failed to import test module: test_item
 Traceback (most recent call last):
-  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_item.py", line 158, in test_metaclass_multiple_inheritance_simple
-    item = D(save='X', load='Y')
-  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/item.py", line 52, in __init__
-    self[k] = v
-  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/item.py", line 61, in __setitem__
-    raise KeyError("%s does not support field: %s" %
-KeyError: 'D does not support field: load'
+  File "/opt/conda/envs/dc92a270b5fca5148bc77c80b20b5529/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_item.py", line 3, in <module>
+    from scrapy.item import Item, Field
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/__init__.py", line 48, in <module>
+    from scrapy.spider import Spider
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/spider.py", line 10, in <module>
+    from scrapy.http import Request
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/http/__init__.py", line 10, in <module>
+    from scrapy.http.request import Request
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/http/request/__init__.py", line 8, in <module>
+    from w3lib.url import safe_url_string
+  File "/opt/conda/envs/dc92a270b5fca5148bc77c80b20b5529/lib/python3.13/site-packages/w3lib/url.py", line 14, in <module>
+    from six.moves.urllib.parse import (urljoin, urlsplit, urlunsplit,
+    ...<2 lines>...
+                                        ParseResult, unquote, urlunparse)
+ModuleNotFoundError: No module named 'six.moves'
+
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.001s
+Ran 1 test in 0.000s
 
 FAILED (errors=1)
 RUN EVERY COMMAND
@@ -46,18 +70,30 @@ RUN EVERY COMMAND
 python -m unittest -q tests.test_item.ItemTest.test_metaclass_multiple_inheritance_simple
 
 ======================================================================
-FAIL: test_metaclass_multiple_inheritance_diamond (tests.test_item.ItemTest)
+ERROR: test_item (unittest.loader._FailedTest.test_item)
 ----------------------------------------------------------------------
+ImportError: Failed to import test module: test_item
 Traceback (most recent call last):
-  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_item.py", line 190, in test_metaclass_multiple_inheritance_diamond
-    self.assertEqual(D.fields, {'save': {'default': 'C'},
-AssertionError: {'load': {'default': 'D'}, 'save': {'default': 'C'}} != {'save': {'default': 'C'}, 'load': {'default': 'D'}, 'update': {'default': 'D'}}
-- {'load': {'default': 'D'}, 'save': {'default': 'C'}}
-+ {'load': {'default': 'D'}, 'save': {'default': 'C'}, 'update': {'default': 'D'}}
-?                                                    +++++++++++++++++++++++++++ +
+  File "/opt/conda/envs/dc92a270b5fca5148bc77c80b20b5529/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_item.py", line 3, in <module>
+    from scrapy.item import Item, Field
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/__init__.py", line 48, in <module>
+    from scrapy.spider import Spider
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/spider.py", line 10, in <module>
+    from scrapy.http import Request
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/http/__init__.py", line 10, in <module>
+    from scrapy.http.request import Request
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/http/request/__init__.py", line 8, in <module>
+    from w3lib.url import safe_url_string
+  File "/opt/conda/envs/dc92a270b5fca5148bc77c80b20b5529/lib/python3.13/site-packages/w3lib/url.py", line 14, in <module>
+    from six.moves.urllib.parse import (urljoin, urlsplit, urlunsplit,
+    ...<2 lines>...
+                                        ParseResult, unquote, urlunparse)
+ModuleNotFoundError: No module named 'six.moves'
 
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.001s
+Ran 1 test in 0.000s
 
-FAILED (failures=1)
+FAILED (errors=1)

@@ -3,18 +3,23 @@ RUN EVERY COMMAND
 0
 
 
+/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/extractor/megaphone.py:21: SyntaxWarning: invalid escape sequence '\.'
+  'thumbnail': 're:^https://.*\.png.*$',
+/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/extractor/pandatv.py:39: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+  if error_code is not 0:
 ======================================================================
-FAIL: test_unescape_html (test.test_utils.TestUtil)
+FAIL: test_unescape_html (test.test_utils.TestUtil.test_unescape_html)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
   File "/home/user/BugsInPy/temp/projects/youtube-dl/test/test_utils.py", line 282, in test_unescape_html
     self.assertEqual(unescapeHTML('&a&quot;'), '&a"')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: '&a&quot;' != '&a"'
 - &a&quot;
 + &a"
 
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.001s
+Ran 1 test in 0.002s
 
 FAILED (failures=1)

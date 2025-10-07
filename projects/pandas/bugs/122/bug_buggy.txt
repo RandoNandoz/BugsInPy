@@ -3,27 +3,16 @@ RUN EVERY COMMAND
 0
 
 
-============================= test session starts ==============================
-platform linux -- Python 3.8.3, pytest-5.4.3, py-1.8.1, pluggy-0.13.1
-rootdir: /home/user/BugsInPy/temp/projects/pandas, inifile: setup.cfg
-plugins: hypothesis-5.16.0
-collected 1 item
-
-pandas/tests/internals/test_internals.py F                               [100%]
-
-=================================== FAILURES ===================================
-___________________________ test_dataframe_not_equal ___________________________
-
-    def test_dataframe_not_equal():
-        # see GH28839
-        df1 = pd.DataFrame({"a": [1, 2], "b": ["s", "d"]})
-        df2 = pd.DataFrame({"a": ["s", "d"], "b": [1, 2]})
->       assert df1.equals(df2) is False
-E       assert True is False
-E        +  where True = <bound method NDFrame.equals of    a  b\n0  1  s\n1  2  d>(   a  b\n0  s  1\n1  d  2)
-E        +    where <bound method NDFrame.equals of    a  b\n0  1  s\n1  2  d> =    a  b\n0  1  s\n1  2  d.equals
-
-pandas/tests/internals/test_internals.py:1306: AssertionError
-=========================== short test summary info ============================
-FAILED pandas/tests/internals/test_internals.py::test_dataframe_not_equal - a...
-============================== 1 failed in 0.25s ===============================
+Traceback (most recent call last):
+  File "/opt/conda/envs/9cb2606b0142a60dc63e1eac311dc66c/bin/pytest", line 3, in <module>
+    from pytest import main
+  File "/opt/conda/envs/9cb2606b0142a60dc63e1eac311dc66c/lib/python3.13/site-packages/pytest/__init__.py", line 6, in <module>
+    from _pytest.assertion import register_assert_rewrite
+  File "/opt/conda/envs/9cb2606b0142a60dc63e1eac311dc66c/lib/python3.13/site-packages/_pytest/assertion/__init__.py", line 9, in <module>
+    from _pytest.assertion import rewrite
+  File "/opt/conda/envs/9cb2606b0142a60dc63e1eac311dc66c/lib/python3.13/site-packages/_pytest/assertion/rewrite.py", line 22, in <module>
+    from _pytest._io.saferepr import saferepr
+  File "/opt/conda/envs/9cb2606b0142a60dc63e1eac311dc66c/lib/python3.13/site-packages/_pytest/_io/__init__.py", line 4, in <module>
+    from py.io import TerminalWriter as BaseTerminalWriter  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ImportError: cannot import name 'TerminalWriter' from 'py.io' (unknown location)

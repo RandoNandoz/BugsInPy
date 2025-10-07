@@ -4,25 +4,27 @@ RUN EVERY COMMAND
 0
 
 
-============================= test session starts ==============================
-platform linux -- Python 3.6.9, pytest-3.10.1, py-1.11.0, pluggy-0.13.1
-rootdir: /home/user/BugsInPy/temp/projects/ansible, inifile:
-plugins: mock-1.2
-collected 1 item
-
-test/units/modules/network/ios/test_ios_banner.py .                      [100%]
-
-=========================== 1 passed in 0.07 seconds ===========================
+Traceback (most recent call last):
+  File "/opt/conda/envs/ba8c90a2b7fd1c471c7552ef9ab46990/bin/pytest", line 3, in <module>
+    from pytest import main
+  File "/opt/conda/envs/ba8c90a2b7fd1c471c7552ef9ab46990/lib/python3.13/site-packages/pytest.py", line 7, in <module>
+    from _pytest.assertion import register_assert_rewrite
+  File "/opt/conda/envs/ba8c90a2b7fd1c471c7552ef9ab46990/lib/python3.13/site-packages/_pytest/assertion/__init__.py", line 12, in <module>
+    from _pytest.assertion import rewrite
+  File "/opt/conda/envs/ba8c90a2b7fd1c471c7552ef9ab46990/lib/python3.13/site-packages/_pytest/assertion/rewrite.py", line 8, in <module>
+    import imp
+ModuleNotFoundError: No module named 'imp'
 RUN EVERY COMMAND
 1
 pytest test/units/modules/network/ios/test_ios_banner.py::TestIosBannerModule::test_ios_banner_nochange
 
-============================= test session starts ==============================
-platform linux -- Python 3.6.9, pytest-3.10.1, py-1.11.0, pluggy-0.13.1
-rootdir: /home/user/BugsInPy/temp/projects/ansible, inifile:
-plugins: mock-1.2
-collected 1 item
-
-test/units/modules/network/ios/test_ios_banner.py .                      [100%]
-
-=========================== 1 passed in 0.03 seconds ===========================
+Traceback (most recent call last):
+  File "/opt/conda/envs/ba8c90a2b7fd1c471c7552ef9ab46990/bin/pytest", line 3, in <module>
+    from pytest import main
+  File "/opt/conda/envs/ba8c90a2b7fd1c471c7552ef9ab46990/lib/python3.13/site-packages/pytest.py", line 7, in <module>
+    from _pytest.assertion import register_assert_rewrite
+  File "/opt/conda/envs/ba8c90a2b7fd1c471c7552ef9ab46990/lib/python3.13/site-packages/_pytest/assertion/__init__.py", line 12, in <module>
+    from _pytest.assertion import rewrite
+  File "/opt/conda/envs/ba8c90a2b7fd1c471c7552ef9ab46990/lib/python3.13/site-packages/_pytest/assertion/rewrite.py", line 8, in <module>
+    import imp
+ModuleNotFoundError: No module named 'imp'

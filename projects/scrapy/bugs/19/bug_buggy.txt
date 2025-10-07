@@ -7,15 +7,19 @@ RUN EVERY COMMAND
 
 
 ======================================================================
-ERROR: test_get_full_url (tests.test_http_cookies.WrappedRequestTest)
+ERROR: test_http_cookies (unittest.loader._FailedTest.test_http_cookies)
 ----------------------------------------------------------------------
+ImportError: Failed to import test module: test_http_cookies
 Traceback (most recent call last):
-  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_http_cookies.py", line 17, in test_get_full_url
-    self.assertEqual(self.wrapped.full_url, self.request.url)
-AttributeError: 'WrappedRequest' object has no attribute 'full_url'
+  File "/opt/conda/envs/dc92a270b5fca5148bc77c80b20b5529/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_http_cookies.py", line 1, in <module>
+    from six.moves.urllib.parse import urlparse
+ModuleNotFoundError: No module named 'six.moves'
+
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.001s
+Ran 1 test in 0.000s
 
 FAILED (errors=1)
 RUN EVERY COMMAND
@@ -23,15 +27,19 @@ RUN EVERY COMMAND
 python -m unittest -q tests.test_http_cookies.WrappedRequestTest.test_get_full_url
 
 ======================================================================
-ERROR: test_get_host (tests.test_http_cookies.WrappedRequestTest)
+ERROR: test_http_cookies (unittest.loader._FailedTest.test_http_cookies)
 ----------------------------------------------------------------------
+ImportError: Failed to import test module: test_http_cookies
 Traceback (most recent call last):
-  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_http_cookies.py", line 21, in test_get_host
-    self.assertEqual(self.wrapped.host, urlparse(self.request.url).netloc)
-AttributeError: 'WrappedRequest' object has no attribute 'host'
+  File "/opt/conda/envs/dc92a270b5fca5148bc77c80b20b5529/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_http_cookies.py", line 1, in <module>
+    from six.moves.urllib.parse import urlparse
+ModuleNotFoundError: No module named 'six.moves'
+
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.001s
+Ran 1 test in 0.000s
 
 FAILED (errors=1)
 RUN EVERY COMMAND
@@ -39,15 +47,19 @@ RUN EVERY COMMAND
 python -m unittest -q tests.test_http_cookies.WrappedRequestTest.test_get_host
 
 ======================================================================
-ERROR: test_get_type (tests.test_http_cookies.WrappedRequestTest)
+ERROR: test_http_cookies (unittest.loader._FailedTest.test_http_cookies)
 ----------------------------------------------------------------------
+ImportError: Failed to import test module: test_http_cookies
 Traceback (most recent call last):
-  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_http_cookies.py", line 25, in test_get_type
-    self.assertEqual(self.wrapped.type, urlparse(self.request.url).scheme)
-AttributeError: 'WrappedRequest' object has no attribute 'type'
+  File "/opt/conda/envs/dc92a270b5fca5148bc77c80b20b5529/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_http_cookies.py", line 1, in <module>
+    from six.moves.urllib.parse import urlparse
+ModuleNotFoundError: No module named 'six.moves'
+
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.001s
+Ran 1 test in 0.000s
 
 FAILED (errors=1)
 RUN EVERY COMMAND
@@ -55,14 +67,18 @@ RUN EVERY COMMAND
 python -m unittest -q tests.test_http_cookies.WrappedRequestTest.test_get_type
 
 ======================================================================
-ERROR: test_get_origin_req_host (tests.test_http_cookies.WrappedRequestTest)
+ERROR: test_http_cookies (unittest.loader._FailedTest.test_http_cookies)
 ----------------------------------------------------------------------
+ImportError: Failed to import test module: test_http_cookies
 Traceback (most recent call last):
-  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_http_cookies.py", line 38, in test_get_origin_req_host
-    self.assertEqual(self.wrapped.origin_req_host, 'www.example.com')
-AttributeError: 'WrappedRequest' object has no attribute 'origin_req_host'
+  File "/opt/conda/envs/dc92a270b5fca5148bc77c80b20b5529/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_http_cookies.py", line 1, in <module>
+    from six.moves.urllib.parse import urlparse
+ModuleNotFoundError: No module named 'six.moves'
+
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.001s
+Ran 1 test in 0.000s
 
 FAILED (errors=1)

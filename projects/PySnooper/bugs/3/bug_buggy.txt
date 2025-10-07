@@ -17,13 +17,16 @@ _______________________________ test_file_output _______________________________
                 y = 8
                 return y + x
 >           result = my_function('baba')
+                     ^^^^^^^^^^^^^^^^^^^
 
 tests/test_pysnooper.py:183: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-/opt/conda/envs/96e55cef081ba1a7fa5bef32944f9ae7/lib/python3.8/site-packages/decorator-5.1.1-py3.8.egg/decorator.py:232: in fun
+/opt/conda/envs/68b329da9893e34099c7d8ad5cb9c940/lib/python3.13/site-packages/decorator-5.2.1-py3.13.egg/decorator.py:235: in fun
     return caller(func, *(extras + args), **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 pysnooper/pysnooper.py:72: in decorate
     return function(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
 tests/test_pysnooper.py:178: in my_function
     @pysnooper.snoop(str(path))
 pysnooper/tracer.py:173: in trace
@@ -36,15 +39,10 @@ s = "Starting var:.. foo = 'baba'\n"
 
     def write(s):
 >       with open(output_path, 'a') as output_file:
+                  ^^^^^^^^^^^
 E       NameError: name 'output_path' is not defined
 
 pysnooper/pysnooper.py:26: NameError
-=============================== warnings summary ===============================
-../../../../../../opt/conda/envs/96e55cef081ba1a7fa5bef32944f9ae7/lib/python3.8/site-packages/future-0.18.3-py3.8.egg/future/standard_library/__init__.py:65
-  /opt/conda/envs/96e55cef081ba1a7fa5bef32944f9ae7/lib/python3.8/site-packages/future-0.18.3-py3.8.egg/future/standard_library/__init__.py:65: DeprecationWarning: the imp module is deprecated in favour of importlib; see the module's documentation for alternative uses
-    import imp
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 =========================== short test summary info ============================
 FAILED tests/test_pysnooper.py::test_file_output - NameError: name 'output_pa...
-1 failed, 1 warning in 1.58s
+1 failed in 0.09s

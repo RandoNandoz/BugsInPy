@@ -5,30 +5,46 @@ RUN EVERY COMMAND
 
 
 ======================================================================
-FAIL: test_is_gzipped_case_insensitive (tests.test_utils_gz.GunzipTest)
+ERROR: test_utils_gz (unittest.loader._FailedTest.test_utils_gz)
 ----------------------------------------------------------------------
+ImportError: Failed to import test module: test_utils_gz
 Traceback (most recent call last):
-  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_utils_gz.py", line 50, in test_is_gzipped_case_insensitive
-    self.assertTrue(is_gzipped(r1))
-AssertionError: False is not true
+  File "/opt/conda/envs/dc92a270b5fca5148bc77c80b20b5529/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_utils_gz.py", line 4, in <module>
+    from scrapy.utils.gz import gunzip, is_gzipped
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/__init__.py", line 27, in <module>
+    from . import _monkeypatches
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/_monkeypatches.py", line 2, in <module>
+    from six.moves import copyreg
+ModuleNotFoundError: No module named 'six.moves'
+
 
 ----------------------------------------------------------------------
 Ran 1 test in 0.000s
 
-FAILED (failures=1)
+FAILED (errors=1)
 RUN EVERY COMMAND
 1
 python -m unittest -q tests.test_utils_gz.GunzipTest.test_is_gzipped_case_insensitive
 
 ======================================================================
-FAIL: test_is_gzipped_with_charset (tests.test_utils_gz.GunzipTest)
+ERROR: test_utils_gz (unittest.loader._FailedTest.test_utils_gz)
 ----------------------------------------------------------------------
+ImportError: Failed to import test module: test_utils_gz
 Traceback (most recent call last):
-  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_utils_gz.py", line 68, in test_is_gzipped_with_charset
-    self.assertTrue(is_gzipped(r1))
-AssertionError: False is not true
+  File "/opt/conda/envs/dc92a270b5fca5148bc77c80b20b5529/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_utils_gz.py", line 4, in <module>
+    from scrapy.utils.gz import gunzip, is_gzipped
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/__init__.py", line 27, in <module>
+    from . import _monkeypatches
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/_monkeypatches.py", line 2, in <module>
+    from six.moves import copyreg
+ModuleNotFoundError: No module named 'six.moves'
+
 
 ----------------------------------------------------------------------
 Ran 1 test in 0.000s
 
-FAILED (failures=1)
+FAILED (errors=1)

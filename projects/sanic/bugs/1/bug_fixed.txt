@@ -3,13 +3,37 @@ RUN EVERY COMMAND
 0
 
 
-============================= test session starts ==============================
-platform linux -- Python 3.8.3, pytest-5.2.1, py-1.8.1, pluggy-0.13.1
-benchmark: 3.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
-rootdir: /home/user/BugsInPy/temp/projects/sanic, inifile: tox.ini
-plugins: benchmark-3.2.3, sugar-0.9.3, sanic-1.6.1, cov-2.9.0
-collected 1 item
+Traceback (most recent call last):
+  File "/opt/conda/envs/d4b22b90750bd34f0e70bfe818031492/lib/python3.13/site-packages/py/_vendored_packages/apipkg.py", line 141, in __makeattr
+    modpath, attrname = self.__map__[name]
+                        ~~~~~~~~~~~~^^^^^^
+KeyError: '__spec__'
 
-tests/test_blueprints.py .                                               [100%]
+During handling of the above exception, another exception occurred:
 
-============================== 1 passed in 0.14s ===============================
+Traceback (most recent call last):
+  File "/opt/conda/envs/d4b22b90750bd34f0e70bfe818031492/bin/pytest", line 3, in <module>
+    from pytest import main
+  File "/opt/conda/envs/d4b22b90750bd34f0e70bfe818031492/lib/python3.13/site-packages/pytest.py", line 6, in <module>
+    from _pytest.assertion import register_assert_rewrite
+  File "/opt/conda/envs/d4b22b90750bd34f0e70bfe818031492/lib/python3.13/site-packages/_pytest/assertion/__init__.py", line 7, in <module>
+    from _pytest.assertion import rewrite
+  File "/opt/conda/envs/d4b22b90750bd34f0e70bfe818031492/lib/python3.13/site-packages/_pytest/assertion/rewrite.py", line 26, in <module>
+    from _pytest.assertion import util
+  File "/opt/conda/envs/d4b22b90750bd34f0e70bfe818031492/lib/python3.13/site-packages/_pytest/assertion/util.py", line 8, in <module>
+    import _pytest._code
+  File "/opt/conda/envs/d4b22b90750bd34f0e70bfe818031492/lib/python3.13/site-packages/_pytest/_code/__init__.py", line 2, in <module>
+    from .code import Code  # noqa
+    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/d4b22b90750bd34f0e70bfe818031492/lib/python3.13/site-packages/_pytest/_code/code.py", line 1068, in <module>
+    _PLUGGY_DIR = py.path.local(pluggy.__file__.rstrip("oc"))
+                  ^^^^^^^^^^^^^
+  File "/opt/conda/envs/d4b22b90750bd34f0e70bfe818031492/lib/python3.13/site-packages/py/_vendored_packages/apipkg.py", line 148, in __makeattr
+    result = importobj(modpath, attrname)
+  File "/opt/conda/envs/d4b22b90750bd34f0e70bfe818031492/lib/python3.13/site-packages/py/_vendored_packages/apipkg.py", line 69, in importobj
+    module = __import__(modpath, None, None, ['__doc__'])
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1320, in _find_and_load_unlocked
+  File "/opt/conda/envs/d4b22b90750bd34f0e70bfe818031492/lib/python3.13/site-packages/py/_vendored_packages/apipkg.py", line 146, in __makeattr
+    raise AttributeError(name)
+AttributeError: __spec__

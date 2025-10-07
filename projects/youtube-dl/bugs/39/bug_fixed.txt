@@ -3,7 +3,33 @@ RUN EVERY COMMAND
 0
 
 
+/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/utils.py:927: SyntaxWarning: invalid escape sequence '\d'
+  match = re.match('(now|today)(?P<sign>[+-])(?P<time>\d+)(?P<unit>day|week|month|year)(s)?', date_str)
+======================================================================
+ERROR: test_utils (unittest.loader._FailedTest.test_utils)
 ----------------------------------------------------------------------
-Ran 1 test in 0.036s
+ImportError: Failed to import test module: test_utils
+Traceback (most recent call last):
+  File "/opt/conda/envs/68b329da9893e34099c7d8ad5cb9c940/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/user/BugsInPy/temp/projects/youtube-dl/test/test_utils.py", line 18, in <module>
+    from youtube_dl.utils import (
+    ...<25 lines>...
+    )
+  File "/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/__init__.py", line 89, in <module>
+    from .options import (
+        parseOpts,
+    )
+  File "/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/options.py", line 8, in <module>
+    from .utils import (
+    ...<2 lines>...
+    )
+  File "/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/utils.py", line 19, in <module>
+    import pipes
+ModuleNotFoundError: No module named 'pipes'
 
-OK
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

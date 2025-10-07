@@ -4,16 +4,17 @@ RUN EVERY COMMAND
 
 
 ======================================================================
-FAIL: test_expression_diff (tests.test_black.BlackTestCase)
+FAIL: test_expression_diff (tests.test_black.BlackTestCase.test_expression_diff)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
   File "/home/user/BugsInPy/temp/projects/black/tests/test_black.py", line 215, in test_expression_diff
     self.assertEqual(expected, actual, msg)
-AssertionError: '--- <stdin>  (original)\n+++ <stdin>  (format[9503 chars]ER\n' != '--- blk_hz5wmere.log  (original)\n+++ blk_hz5[9521 chars]ER\n'
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '--- <stdin>  (original)\n+++ <stdin>  (format[9503 chars]ER\n' != '--- blk_dodurrwd.log  (original)\n+++ blk_dod[9521 chars]ER\n'
 - --- <stdin>  (original)
 - +++ <stdin>  (formatted)
-+ --- blk_hz5wmere.log  (original)
-+ +++ blk_hz5wmere.log  (formatted)
++ --- blk_dodurrwd.log  (original)
++ +++ blk_dodurrwd.log  (formatted)
   @@ -1,8 +1,8 @@
    ...
   -'some_string'
@@ -310,9 +311,9 @@ AssertionError: '--- <stdin>  (original)\n+++ <stdin>  (format[9503 chars]ER\n' 
   +
    last_call()
    # standalone comment at ENDMARKER
- : Expected diff isn't equal to the actual. If you made changes to expression.py and this is an anticipated difference, overwrite tests/expression.diff with /tmp/blk_046rboir.log
+ : Expected diff isn't equal to the actual. If you made changes to expression.py and this is an anticipated difference, overwrite tests/expression.diff with /tmp/blk_qgcn1ie7.log
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.128s
+Ran 1 test in 0.030s
 
 FAILED (failures=1)

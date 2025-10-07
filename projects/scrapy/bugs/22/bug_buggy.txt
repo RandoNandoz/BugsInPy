@@ -4,20 +4,16 @@ RUN EVERY COMMAND
 
 
 ======================================================================
-ERROR: test_nonstring_types_item (tests.test_exporters.XmlItemExporterTest)
+ERROR: test_exporters (unittest.loader._FailedTest.test_exporters)
 ----------------------------------------------------------------------
+ImportError: Failed to import test module: test_exporters
 Traceback (most recent call last):
-  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_exporters.py", line 381, in test_nonstring_types_item
-    self.assertExportResult(item,
-  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_exporters.py", line 326, in assertExportResult
-    ie.export_item(item)
-  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/exporters.py", line 132, in export_item
-    self._export_xml_field(name, value)
-  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/exporters.py", line 148, in _export_xml_field
-    self._xg_characters(serialized_value)
-  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/exporters.py", line 159, in _xg_characters
-    serialized_value = serialized_value.decode(self.encoding)
-AttributeError: 'bool' object has no attribute 'decode'
+  File "/opt/conda/envs/dc92a270b5fca5148bc77c80b20b5529/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_exporters.py", line 9, in <module>
+    from six.moves import cPickle as pickle
+ModuleNotFoundError: No module named 'six.moves'
+
 
 ----------------------------------------------------------------------
 Ran 1 test in 0.000s

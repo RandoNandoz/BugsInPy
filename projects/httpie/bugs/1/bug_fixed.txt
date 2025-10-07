@@ -3,12 +3,35 @@ RUN EVERY COMMAND
 0
 
 
-============================= test session starts ==============================
-platform linux -- Python 3.7.3, pytest-3.2.1, py-1.8.1, pluggy-0.4.0
-rootdir: /home/user/BugsInPy/temp/projects/httpie, inifile: pytest.ini
-plugins: httpbin-1.0.0
-collected 11 items
+Traceback (most recent call last):
+  File "/opt/conda/envs/e69154d873dc4f0dd63257bc1a8e11ca/lib/python3.13/site-packages/py/_vendored_packages/apipkg.py", line 141, in __makeattr
+    modpath, attrname = self.__map__[name]
+                        ~~~~~~~~~~~~^^^^^^
+KeyError: '__spec__'
 
-tests/test_downloads.py ...........
+During handling of the above exception, another exception occurred:
 
-========================== 11 passed in 0.40 seconds ===========================
+Traceback (most recent call last):
+  File "/opt/conda/envs/e69154d873dc4f0dd63257bc1a8e11ca/bin/pytest", line 3, in <module>
+    from pytest import main
+  File "/opt/conda/envs/e69154d873dc4f0dd63257bc1a8e11ca/lib/python3.13/site-packages/pytest.py", line 9, in <module>
+    from _pytest.config import (
+    ...<2 lines>...
+    )
+  File "/opt/conda/envs/e69154d873dc4f0dd63257bc1a8e11ca/lib/python3.13/site-packages/_pytest/config.py", line 13, in <module>
+    import _pytest._code
+  File "/opt/conda/envs/e69154d873dc4f0dd63257bc1a8e11ca/lib/python3.13/site-packages/_pytest/_code/__init__.py", line 3, in <module>
+    from .code import Code  # noqa
+    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/e69154d873dc4f0dd63257bc1a8e11ca/lib/python3.13/site-packages/_pytest/_code/code.py", line 11, in <module>
+    reprlib = py.builtin._tryimport('repr', 'reprlib')
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/e69154d873dc4f0dd63257bc1a8e11ca/lib/python3.13/site-packages/py/_vendored_packages/apipkg.py", line 148, in __makeattr
+    result = importobj(modpath, attrname)
+  File "/opt/conda/envs/e69154d873dc4f0dd63257bc1a8e11ca/lib/python3.13/site-packages/py/_vendored_packages/apipkg.py", line 69, in importobj
+    module = __import__(modpath, None, None, ['__doc__'])
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1320, in _find_and_load_unlocked
+  File "/opt/conda/envs/e69154d873dc4f0dd63257bc1a8e11ca/lib/python3.13/site-packages/py/_vendored_packages/apipkg.py", line 146, in __makeattr
+    raise AttributeError(name)
+AttributeError: __spec__

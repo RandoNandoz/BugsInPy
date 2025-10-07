@@ -3,26 +3,21 @@ RUN EVERY COMMAND
 0
 
 
+/home/user/BugsInPy/temp/projects/scrapy/tests/test_utils_url.py:440: SyntaxWarning: invalid escape sequence '\p'
+  ('C:\absolute\path\to\a\file.html',     'file://',
 ======================================================================
-ERROR: test_canonicalize_url_idna_exceptions (tests.test_utils_url.CanonicalizeUrlTest)
+ERROR: test_utils_url (unittest.loader._FailedTest.test_utils_url)
 ----------------------------------------------------------------------
+ImportError: Failed to import test module: test_utils_url
 Traceback (most recent call last):
-  File "/opt/conda/envs/15f0149b1fbf715d94535d380cb72343/lib/python3.8/encodings/idna.py", line 165, in encode
-    raise UnicodeError("label empty or too long")
-UnicodeError: label empty or too long
+  File "/opt/conda/envs/dc92a270b5fca5148bc77c80b20b5529/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_utils_url.py", line 5, in <module>
+    from six.moves.urllib.parse import urlparse
+ModuleNotFoundError: No module named 'six.moves'
 
-The above exception was the direct cause of the following exception:
-
-Traceback (most recent call last):
-  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_utils_url.py", line 271, in test_canonicalize_url_idna_exceptions
-    canonicalize_url(u"http://.example.com/résumé?q=résumé"),
-  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/utils/url.py", line 84, in canonicalize_url
-    scheme, netloc, path, params, query, fragment = _safe_ParseResult(
-  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/utils/url.py", line 46, in _safe_ParseResult
-    to_native_str(parts.netloc.encode('idna')),
-UnicodeError: encoding with 'idna' codec failed (UnicodeError: label empty or too long)
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.010s
+Ran 1 test in 0.000s
 
 FAILED (errors=1)

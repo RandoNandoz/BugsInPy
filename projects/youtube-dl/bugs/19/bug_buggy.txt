@@ -4,17 +4,18 @@ RUN EVERY COMMAND
 
 
 ======================================================================
-FAIL: test_prepare_filename (test.test_YoutubeDL.TestYoutubeDL)
+FAIL: test_prepare_filename (test.test_YoutubeDL.TestYoutubeDL.test_prepare_filename)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
   File "/home/user/BugsInPy/temp/projects/youtube-dl/test/test_YoutubeDL.py", line 556, in test_prepare_filename
     self.assertEqual(fname('Hello %(title1)s'), 'Hello $PATH')
-AssertionError: 'Hello /opt/conda/envs/7c82e6e79bef089fa6b92454d[137 chars]/bin' != 'Hello $PATH'
-- Hello /opt/conda/envs/7c82e6e79bef089fa6b92454d0dfbaa4/bin:/opt/conda/condabin:/home/user/BugsInPy/framework/bin:/opt/conda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Hello /opt/conda/envs/68b329da9893e34099c7d8ad5[137 chars]/bin' != 'Hello $PATH'
+- Hello /opt/conda/envs/68b329da9893e34099c7d8ad5cb9c940/bin:/opt/conda/condabin:/home/user/BugsInPy/framework/bin:/opt/conda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 + Hello $PATH
 
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.578s
+Ran 1 test in 0.432s
 
 FAILED (failures=1)

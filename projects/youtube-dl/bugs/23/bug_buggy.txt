@@ -4,20 +4,34 @@ RUN EVERY COMMAND
 
 
 ======================================================================
-ERROR: test_js_to_json_edgecases (test.test_utils.TestUtil)
+ERROR: test_utils (unittest.loader._FailedTest.test_utils)
 ----------------------------------------------------------------------
+ImportError: Failed to import test module: test_utils
 Traceback (most recent call last):
-  File "/home/user/BugsInPy/temp/projects/youtube-dl/test/test_utils.py", line 795, in test_js_to_json_edgecases
-    self.assertEqual(json.loads(on), {'0': 1})
-  File "/opt/conda/envs/7c82e6e79bef089fa6b92454d0dfbaa4/lib/python3.7/json/__init__.py", line 348, in loads
-    return _default_decoder.decode(s)
-  File "/opt/conda/envs/7c82e6e79bef089fa6b92454d0dfbaa4/lib/python3.7/json/decoder.py", line 337, in decode
-    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
-  File "/opt/conda/envs/7c82e6e79bef089fa6b92454d0dfbaa4/lib/python3.7/json/decoder.py", line 355, in raw_decode
-    raise JSONDecodeError("Expecting value", s, err.value) from None
-json.decoder.JSONDecodeError: Expecting value: line 1 column 8 (char 7)
+  File "/opt/conda/envs/68b329da9893e34099c7d8ad5cb9c940/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/user/BugsInPy/temp/projects/youtube-dl/test/test_utils.py", line 18, in <module>
+    from youtube_dl.utils import (
+    ...<71 lines>...
+    )
+  File "/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/__init__.py", line 15, in <module>
+    from .options import (
+        parseOpts,
+    )
+  File "/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/options.py", line 8, in <module>
+    from .downloader.external import list_external_downloaders
+  File "/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/downloader/__init__.py", line 3, in <module>
+    from .common import FileDownloader
+  File "/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/downloader/common.py", line 10, in <module>
+    from ..utils import (
+    ...<5 lines>...
+    )
+  File "/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/utils.py", line 24, in <module>
+    import pipes
+ModuleNotFoundError: No module named 'pipes'
+
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.031s
+Ran 1 test in 0.000s
 
 FAILED (errors=1)

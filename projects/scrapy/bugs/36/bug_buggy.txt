@@ -4,14 +4,30 @@ RUN EVERY COMMAND
 
 
 ======================================================================
-FAIL: test_create_instance (tests.test_utils_misc.__init__.UtilsMiscTestCase)
+ERROR: test_utils_misc (unittest.loader._FailedTest.test_utils_misc)
 ----------------------------------------------------------------------
+ImportError: Failed to import test module: test_utils_misc
 Traceback (most recent call last):
-  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_utils_misc/__init__.py", line 140, in test_create_instance
-    create_instance(m, settings, None)
-AssertionError: TypeError not raised
+  File "/opt/conda/envs/15d0f57a2cebdf99242474e1bf120ad2/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_utils_misc/__init__.py", line 6, in <module>
+    from scrapy.item import Item, Field
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/__init__.py", line 34, in <module>
+    from scrapy.spiders import Spider
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/spiders/__init__.py", line 10, in <module>
+    from scrapy.http import Request
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/http/__init__.py", line 10, in <module>
+    from scrapy.http.request import Request
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/http/request/__init__.py", line 7, in <module>
+    from w3lib.url import safe_url_string
+  File "/opt/conda/envs/15d0f57a2cebdf99242474e1bf120ad2/lib/python3.13/site-packages/w3lib/url.py", line 14, in <module>
+    from six.moves.urllib.parse import (urljoin, urlsplit, urlunsplit,
+    ...<2 lines>...
+                                        ParseResult, unquote, urlunparse)
+ModuleNotFoundError: No module named 'six.moves'
+
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.005s
+Ran 1 test in 0.000s
 
-FAILED (failures=1)
+FAILED (errors=1)

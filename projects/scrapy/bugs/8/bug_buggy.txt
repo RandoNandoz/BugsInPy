@@ -5,12 +5,20 @@ RUN EVERY COMMAND
 
 
 ======================================================================
-ERROR: test_new_method_propagates_classcell (tests.test_item.ItemMetaTest)
+ERROR: test_item (unittest.loader._FailedTest.test_item)
 ----------------------------------------------------------------------
+ImportError: Failed to import test module: test_item
 Traceback (most recent call last):
-  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_item.py", line 261, in test_new_method_propagates_classcell
-    class MyItem(Item):
-TypeError: __class__ set to <class 'tests.test_item.ItemMetaTest.test_new_method_propagates_classcell.<locals>.MyItem'> defining 'MyItem' as <class 'tests.test_item.MyItem'>
+  File "/opt/conda/envs/876ab876b2ad724874767da00d5ead70/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_item.py", line 6, in <module>
+    from scrapy.item import ABCMeta, Item, ItemMeta, Field
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/__init__.py", line 27, in <module>
+    from . import _monkeypatches
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/_monkeypatches.py", line 2, in <module>
+    from six.moves import copyreg
+ModuleNotFoundError: No module named 'six.moves'
+
 
 ----------------------------------------------------------------------
 Ran 1 test in 0.000s
@@ -21,12 +29,20 @@ RUN EVERY COMMAND
 python -m unittest -q tests.test_item.ItemMetaTest.test_new_method_propagates_classcell
 
 ======================================================================
-ERROR: test_item_meta_classcell_regression (tests.test_item.ItemMetaClassCellRegression)
+ERROR: test_item (unittest.loader._FailedTest.test_item)
 ----------------------------------------------------------------------
+ImportError: Failed to import test module: test_item
 Traceback (most recent call last):
-  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_item.py", line 288, in test_item_meta_classcell_regression
-    class MyItem(six.with_metaclass(ItemMeta, Item)):
-TypeError: __class__ set to <class 'tests.test_item.ItemMetaClassCellRegression.test_item_meta_classcell_regression.<locals>.MyItem'> defining 'MyItem' as <class 'tests.test_item.MyItem'>
+  File "/opt/conda/envs/876ab876b2ad724874767da00d5ead70/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_item.py", line 6, in <module>
+    from scrapy.item import ABCMeta, Item, ItemMeta, Field
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/__init__.py", line 27, in <module>
+    from . import _monkeypatches
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/_monkeypatches.py", line 2, in <module>
+    from six.moves import copyreg
+ModuleNotFoundError: No module named 'six.moves'
+
 
 ----------------------------------------------------------------------
 Ran 1 test in 0.000s

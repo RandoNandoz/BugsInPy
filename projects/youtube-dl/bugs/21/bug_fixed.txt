@@ -3,7 +3,35 @@ RUN EVERY COMMAND
 0
 
 
+======================================================================
+ERROR: test_utils (unittest.loader._FailedTest.test_utils)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_utils
+Traceback (most recent call last):
+  File "/opt/conda/envs/68b329da9893e34099c7d8ad5cb9c940/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/user/BugsInPy/temp/projects/youtube-dl/test/test_utils.py", line 18, in <module>
+    from youtube_dl.utils import (
+    ...<75 lines>...
+    )
+  File "/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/__init__.py", line 15, in <module>
+    from .options import (
+        parseOpts,
+    )
+  File "/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/options.py", line 8, in <module>
+    from .downloader.external import list_external_downloaders
+  File "/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/downloader/__init__.py", line 3, in <module>
+    from .common import FileDownloader
+  File "/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/downloader/common.py", line 10, in <module>
+    from ..utils import (
+    ...<5 lines>...
+    )
+  File "/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/utils.py", line 24, in <module>
+    import pipes
+ModuleNotFoundError: No module named 'pipes'
+
+
 ----------------------------------------------------------------------
 Ran 1 test in 0.000s
 
-OK
+FAILED (errors=1)

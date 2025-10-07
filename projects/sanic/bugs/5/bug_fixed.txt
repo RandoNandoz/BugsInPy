@@ -3,13 +3,16 @@ RUN EVERY COMMAND
 0
 
 
-============================= test session starts ==============================
-platform linux -- Python 3.8.3, pytest-5.4.3, py-1.8.1, pluggy-0.13.1
-benchmark: 3.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
-rootdir: /home/user/BugsInPy/temp/projects/sanic
-plugins: sugar-0.9.3, benchmark-3.2.3, sanic-1.6.1, cov-2.9.0
-collected 1 item
-
-tests/test_logging.py .                                                  [100%]
-
-============================== 1 passed in 0.07s ===============================
+Traceback (most recent call last):
+  File "/opt/conda/envs/9579be6de0bc9759cd0402caf10c9a48/bin/pytest", line 3, in <module>
+    from pytest import main
+  File "/opt/conda/envs/9579be6de0bc9759cd0402caf10c9a48/lib/python3.13/site-packages/pytest/__init__.py", line 6, in <module>
+    from _pytest.assertion import register_assert_rewrite
+  File "/opt/conda/envs/9579be6de0bc9759cd0402caf10c9a48/lib/python3.13/site-packages/_pytest/assertion/__init__.py", line 9, in <module>
+    from _pytest.assertion import rewrite
+  File "/opt/conda/envs/9579be6de0bc9759cd0402caf10c9a48/lib/python3.13/site-packages/_pytest/assertion/rewrite.py", line 22, in <module>
+    from _pytest._io.saferepr import saferepr
+  File "/opt/conda/envs/9579be6de0bc9759cd0402caf10c9a48/lib/python3.13/site-packages/_pytest/_io/__init__.py", line 4, in <module>
+    from py.io import TerminalWriter as BaseTerminalWriter  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ImportError: cannot import name 'TerminalWriter' from 'py.io' (unknown location)

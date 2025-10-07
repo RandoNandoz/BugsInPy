@@ -3,24 +3,13 @@ RUN EVERY COMMAND
 0
 
 
-============================= test session starts ==============================
-platform linux -- Python 3.7.0, pytest-3.10.1, py-1.8.1, pluggy-0.13.1
-benchmark: 3.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
-rootdir: /home/user/BugsInPy/temp/projects/thefuck, inifile:
-plugins: mock-3.1.0, benchmark-3.2.3, docker-pexpect-0.9
-collected 1 item
-
-tests/rules/test_sudo.py F                                               [100%]
-
-=================================== FAILURES ===================================
-________________________________ test_not_match ________________________________
-
-    def test_not_match():
-        assert not match(Command())
->       assert not match(Command(script='sudo ls', stderr='Permission denied'))
-E       AssertionError: assert not True
-E        +  where True = match(Command(script=sudo ls, stdout=, stderr=Permission denied))
-E        +    where Command(script=sudo ls, stdout=, stderr=Permission denied) = Command(script='sudo ls', stderr='Permission denied')
-
-tests/rules/test_sudo.py:22: AssertionError
-=========================== 1 failed in 0.23 seconds ===========================
+Traceback (most recent call last):
+  File "/opt/conda/envs/4768b57b49482fe7adb66a0064edc0c8/bin/pytest", line 3, in <module>
+    from pytest import main
+  File "/opt/conda/envs/4768b57b49482fe7adb66a0064edc0c8/lib/python3.13/site-packages/pytest.py", line 7, in <module>
+    from _pytest.assertion import register_assert_rewrite
+  File "/opt/conda/envs/4768b57b49482fe7adb66a0064edc0c8/lib/python3.13/site-packages/_pytest/assertion/__init__.py", line 12, in <module>
+    from _pytest.assertion import rewrite
+  File "/opt/conda/envs/4768b57b49482fe7adb66a0064edc0c8/lib/python3.13/site-packages/_pytest/assertion/rewrite.py", line 8, in <module>
+    import imp
+ModuleNotFoundError: No module named 'imp'

@@ -3,48 +3,13 @@ RUN EVERY COMMAND
 0
 
 
-============================= test session starts ==============================
-platform linux -- Python 3.7.0, pytest-3.10.1, py-1.8.1, pluggy-0.13.1
-benchmark: 3.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
-rootdir: /home/user/BugsInPy/temp/projects/thefuck, inifile:
-plugins: mock-3.1.0, benchmark-3.2.3, docker-pexpect-0.9
-collected 3 items
-
-tests/rules/test_mkdir_p.py .FF                                          [100%]
-
-=================================== FAILURES ===================================
-________ test_get_new_command[command1-hdfs dfs -mkdir -p foo/bar/baz] _________
-
-command = Command(script='hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')
-new_command = 'hdfs dfs -mkdir -p foo/bar/baz'
-
-    @pytest.mark.parametrize('command, new_command', [
-        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),
-        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),
-        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])
-    def test_get_new_command(command, new_command):
->       assert get_new_command(command, None) == new_command
-E       AssertionError: assert 'hdfs dfs -mkdir foo/bar/baz' == 'hdfs dfs -mkdir -p foo/bar/baz'
-E         - hdfs dfs -mkdir foo/bar/baz
-E         + hdfs dfs -mkdir -p foo/bar/baz
-E         ?                +++
-
-tests/rules/test_mkdir_p.py:30: AssertionError
-_____ test_get_new_command[command2-./bin/hdfs dfs -mkdir -p foo/bar/baz] ______
-
-command = Command(script='./bin/hdfs dfs -mkdir foo/bar/baz', stdout='', stderr='')
-new_command = './bin/hdfs dfs -mkdir -p foo/bar/baz'
-
-    @pytest.mark.parametrize('command, new_command', [
-        (Command('mkdir foo/bar/baz'), 'mkdir -p foo/bar/baz'),
-        (Command('hdfs dfs -mkdir foo/bar/baz'), 'hdfs dfs -mkdir -p foo/bar/baz'),
-        (Command('./bin/hdfs dfs -mkdir foo/bar/baz'), './bin/hdfs dfs -mkdir -p foo/bar/baz')])
-    def test_get_new_command(command, new_command):
->       assert get_new_command(command, None) == new_command
-E       AssertionError: assert './bin/hdfs d...r foo/bar/baz' == './bin/hdfs df...p foo/bar/baz'
-E         - ./bin/hdfs dfs -mkdir foo/bar/baz
-E         + ./bin/hdfs dfs -mkdir -p foo/bar/baz
-E         ?                      +++
-
-tests/rules/test_mkdir_p.py:30: AssertionError
-====================== 2 failed, 1 passed in 0.25 seconds ======================
+Traceback (most recent call last):
+  File "/opt/conda/envs/45e3144098ef7104fd0edc743ca8ea6f/bin/pytest", line 3, in <module>
+    from pytest import main
+  File "/opt/conda/envs/45e3144098ef7104fd0edc743ca8ea6f/lib/python3.13/site-packages/pytest.py", line 7, in <module>
+    from _pytest.assertion import register_assert_rewrite
+  File "/opt/conda/envs/45e3144098ef7104fd0edc743ca8ea6f/lib/python3.13/site-packages/_pytest/assertion/__init__.py", line 12, in <module>
+    from _pytest.assertion import rewrite
+  File "/opt/conda/envs/45e3144098ef7104fd0edc743ca8ea6f/lib/python3.13/site-packages/_pytest/assertion/rewrite.py", line 8, in <module>
+    import imp
+ModuleNotFoundError: No module named 'imp'

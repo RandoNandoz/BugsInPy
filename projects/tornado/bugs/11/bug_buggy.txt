@@ -3,19 +3,23 @@ RUN EVERY COMMAND
 0
 
 
+/home/user/BugsInPy/temp/projects/tornado/tornado/util.py:234: SyntaxWarning: invalid escape sequence '\d'
+  ``\d`` cannot be unescaped).
 ======================================================================
-FAIL: test_chunked_request_uppercase (tornado.test.httpserver_test.HTTPServerRawTest)
+ERROR: httpserver_test (unittest.loader._FailedTest.httpserver_test)
 ----------------------------------------------------------------------
+ImportError: Failed to import test module: httpserver_test
 Traceback (most recent call last):
-  File "/home/user/BugsInPy/temp/projects/tornado/tornado/testing.py", line 136, in __call__
-    result = self.orig_method(*args, **kwargs)
-  File "/home/user/BugsInPy/temp/projects/tornado/tornado/test/httpserver_test.py", line 461, in test_chunked_request_uppercase
-    self.assertEqual(json_decode(response), {u'foo': [u'bar']})
-AssertionError: {} != {'foo': ['bar']}
-- {}
-+ {'foo': ['bar']}
+  File "/opt/conda/envs/68b329da9893e34099c7d8ad5cb9c940/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/user/BugsInPy/temp/projects/tornado/tornado/test/httpserver_test.py", line 5, in <module>
+    from tornado import netutil
+  File "/home/user/BugsInPy/temp/projects/tornado/tornado/netutil.py", line 56, in <module>
+    import backports.ssl_match_hostname
+ModuleNotFoundError: No module named 'backports'
+
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.036s
+Ran 1 test in 0.000s
 
-FAILED (failures=1)
+FAILED (errors=1)

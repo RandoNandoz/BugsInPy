@@ -3,7 +3,33 @@ RUN EVERY COMMAND
 0
 
 
+======================================================================
+FAIL: test_expression_ff (tests.test_black.BlackTestCase.test_expression_ff)
 ----------------------------------------------------------------------
-Ran 1 test in 0.162s
+Traceback (most recent call last):
+  File "/home/user/BugsInPy/temp/projects/black/black.py", line 2276, in assert_equivalent
+    src_ast = ast.parse(src)
+  File "/opt/conda/envs/b96cf5c81e546a8a6097a9be82764b58/lib/python3.13/ast.py", line 50, in parse
+    return compile(source, filename, mode, flags,
+                   _feature_version=feature_version, optimize=optimize)
+  File "<unknown>", line 129
+    (*starred)
+     ^^^^^^^^
+SyntaxError: cannot use starred expression here
 
-OK
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/user/BugsInPy/temp/projects/black/tests/test_black.py", line 159, in test_expression_ff
+    black.assert_equivalent(source, actual)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/user/BugsInPy/temp/projects/black/black.py", line 2279, in assert_equivalent
+    raise AssertionError(
+    ...<3 lines>...
+    )
+AssertionError: cannot use --safe with this file; failed to parse source file with Python 3.13's builtin AST. Re-run with --fast or stop using deprecated Python 2 syntax. AST error message: cannot use starred expression here (<unknown>, line 129)
+
+----------------------------------------------------------------------
+Ran 1 test in 0.029s
+
+FAILED (failures=1)

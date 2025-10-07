@@ -4,16 +4,18 @@ RUN EVERY COMMAND
 
 
 ======================================================================
-ERROR: test_str_to_int (test.test_utils.TestUtil)
+ERROR: test_str_to_int (test.test_utils.TestUtil.test_str_to_int)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
   File "/home/user/BugsInPy/temp/projects/youtube-dl/test/test_utils.py", line 502, in test_str_to_int
     self.assertEqual(str_to_int(523), 523)
+                     ~~~~~~~~~~^^^^^
   File "/home/user/BugsInPy/temp/projects/youtube-dl/youtube_dl/utils.py", line 3524, in str_to_int
     int_str = re.sub(r'[,\.\+]', '', int_str)
-  File "/opt/conda/envs/7c82e6e79bef089fa6b92454d0dfbaa4/lib/python3.7/re.py", line 192, in sub
+  File "/opt/conda/envs/68b329da9893e34099c7d8ad5cb9c940/lib/python3.13/re/__init__.py", line 208, in sub
     return _compile(pattern, flags).sub(repl, string, count)
-TypeError: expected string or bytes-like object
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+TypeError: expected string or bytes-like object, got 'int'
 
 ----------------------------------------------------------------------
 Ran 1 test in 0.001s

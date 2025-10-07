@@ -3,20 +3,26 @@ RUN EVERY COMMAND
 0
 
 
-Error downloading <GET http://site.local/robots.txt>: DNS lookup failed: Robotstxt address not found.
-twisted.internet.error.DNSLookupError: DNS lookup failed: Robotstxt address not found.
+/home/user/BugsInPy/temp/projects/scrapy/tests/test_downloadermiddleware_robotstxt.py:33: SyntaxWarning: invalid escape sequence '\s'
+  ROBOTS = re.sub(b'^\s+(?m)', b'', b'''
 ======================================================================
-ERROR: test_robotstxt_immediate_error (tests.test_downloadermiddleware_robotstxt.RobotsTxtMiddlewareTest)
-test_robotstxt_immediate_error
+ERROR: test_downloadermiddleware_robotstxt (unittest.loader._FailedTest.test_downloadermiddleware_robotstxt)
 ----------------------------------------------------------------------
+ImportError: Failed to import test module: test_downloadermiddleware_robotstxt
 Traceback (most recent call last):
-  File "/opt/conda/envs/15f0149b1fbf715d94535d380cb72343/lib/python3.8/site-packages/twisted/internet/defer.py", line 151, in maybeDeferred
-    result = f(*args, **kw)
-  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/downloadermiddlewares/robotstxt.py", line 65, in robot_parser
-    if isinstance(self._parsers[netloc], Deferred):
-KeyError: 'site.local'
+  File "/opt/conda/envs/dc92a270b5fca5148bc77c80b20b5529/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_downloadermiddleware_robotstxt.py", line 7, in <module>
+    from scrapy.downloadermiddlewares.robotstxt import (RobotsTxtMiddleware,
+                                                        logger as mw_module_logger)
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/__init__.py", line 27, in <module>
+    from . import _monkeypatches
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/_monkeypatches.py", line 2, in <module>
+    from six.moves import copyreg
+ModuleNotFoundError: No module named 'six.moves'
+
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.008s
+Ran 1 test in 0.000s
 
 FAILED (errors=1)

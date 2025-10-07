@@ -4,10 +4,10 @@ RUN EVERY COMMAND
 
 
 ======================================================================
-ERROR: test_python37 (tests.test_black.BlackTestCase)
+ERROR: test_python37 (tests.test_black.BlackTestCase.test_python37)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/opt/conda/envs/f55af976068fc1252014f3b7e1dbdb4f/lib/python3.8/unittest/mock.py", line 1325, in patched
+  File "/opt/conda/envs/3e046410c68b9ca243efa625ef067351/lib/python3.13/unittest/mock.py", line 1426, in patched
     return func(*newargs, **newkeywargs)
   File "/home/user/BugsInPy/temp/projects/black/tests/test_black.py", line 417, in test_python37
     actual = fs(source)
@@ -18,6 +18,6 @@ Traceback (most recent call last):
 ValueError: Cannot parse: 4:16:     return (i*2 async for i in arange(42))
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.002s
+Ran 1 test in 0.001s
 
 FAILED (errors=1)

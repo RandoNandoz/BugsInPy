@@ -4,31 +4,71 @@ RUN EVERY COMMAND
 0
 
 
-======================================================================
-FAIL: test_ioloop_close_leak (tornado.test.asyncio_test.LeakTest)
-----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/user/BugsInPy/temp/projects/tornado/tornado/test/asyncio_test.py", line 146, in test_ioloop_close_leak
-    self.assertEqual(new_count, 0)
-AssertionError: 10 != 0
-
-----------------------------------------------------------------------
-Ran 1 test in 0.001s
-
-FAILED (failures=1)
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/opt/conda/envs/6355a75ba25afed785206689a7d64506/lib/python3.13/unittest/__main__.py", line 18, in <module>
+    main(module=None)
+    ~~~~^^^^^^^^^^^^^
+  File "/opt/conda/envs/6355a75ba25afed785206689a7d64506/lib/python3.13/unittest/main.py", line 103, in __init__
+    self.parseArgs(argv)
+    ~~~~~~~~~~~~~~^^^^^^
+  File "/opt/conda/envs/6355a75ba25afed785206689a7d64506/lib/python3.13/unittest/main.py", line 142, in parseArgs
+    self.createTests()
+    ~~~~~~~~~~~~~~~~^^
+  File "/opt/conda/envs/6355a75ba25afed785206689a7d64506/lib/python3.13/unittest/main.py", line 153, in createTests
+    self.test = self.testLoader.loadTestsFromNames(self.testNames,
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+                                                   self.module)
+                                                   ^^^^^^^^^^^^
+  File "/opt/conda/envs/6355a75ba25afed785206689a7d64506/lib/python3.13/unittest/loader.py", line 207, in loadTestsFromNames
+    suites = [self.loadTestsFromName(name, module) for name in names]
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/opt/conda/envs/6355a75ba25afed785206689a7d64506/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/user/BugsInPy/temp/projects/tornado/tornado/test/asyncio_test.py", line 18, in <module>
+    from tornado.testing import AsyncTestCase, gen_test
+  File "/home/user/BugsInPy/temp/projects/tornado/tornado/testing.py", line 16, in <module>
+    from tornado.httpclient import AsyncHTTPClient
+  File "/home/user/BugsInPy/temp/projects/tornado/tornado/httpclient.py", line 49, in <module>
+    from tornado import gen, httputil, stack_context
+  File "/home/user/BugsInPy/temp/projects/tornado/tornado/httputil.py", line 105, in <module>
+    class HTTPHeaders(collections.MutableMapping):
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'collections' has no attribute 'MutableMapping'
 RUN EVERY COMMAND
 1
 python -m unittest -q tornado.test.asyncio_test.LeakTest.test_ioloop_close_leak
 
-======================================================================
-FAIL: test_asyncio_close_leak (tornado.test.asyncio_test.LeakTest)
-----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/user/BugsInPy/temp/projects/tornado/tornado/test/asyncio_test.py", line 160, in test_asyncio_close_leak
-    self.assertEqual(new_count, 1)
-AssertionError: 10 != 1
-
-----------------------------------------------------------------------
-Ran 1 test in 0.001s
-
-FAILED (failures=1)
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/opt/conda/envs/6355a75ba25afed785206689a7d64506/lib/python3.13/unittest/__main__.py", line 18, in <module>
+    main(module=None)
+    ~~~~^^^^^^^^^^^^^
+  File "/opt/conda/envs/6355a75ba25afed785206689a7d64506/lib/python3.13/unittest/main.py", line 103, in __init__
+    self.parseArgs(argv)
+    ~~~~~~~~~~~~~~^^^^^^
+  File "/opt/conda/envs/6355a75ba25afed785206689a7d64506/lib/python3.13/unittest/main.py", line 142, in parseArgs
+    self.createTests()
+    ~~~~~~~~~~~~~~~~^^
+  File "/opt/conda/envs/6355a75ba25afed785206689a7d64506/lib/python3.13/unittest/main.py", line 153, in createTests
+    self.test = self.testLoader.loadTestsFromNames(self.testNames,
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+                                                   self.module)
+                                                   ^^^^^^^^^^^^
+  File "/opt/conda/envs/6355a75ba25afed785206689a7d64506/lib/python3.13/unittest/loader.py", line 207, in loadTestsFromNames
+    suites = [self.loadTestsFromName(name, module) for name in names]
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/opt/conda/envs/6355a75ba25afed785206689a7d64506/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/user/BugsInPy/temp/projects/tornado/tornado/test/asyncio_test.py", line 18, in <module>
+    from tornado.testing import AsyncTestCase, gen_test
+  File "/home/user/BugsInPy/temp/projects/tornado/tornado/testing.py", line 16, in <module>
+    from tornado.httpclient import AsyncHTTPClient
+  File "/home/user/BugsInPy/temp/projects/tornado/tornado/httpclient.py", line 49, in <module>
+    from tornado import gen, httputil, stack_context
+  File "/home/user/BugsInPy/temp/projects/tornado/tornado/httputil.py", line 105, in <module>
+    class HTTPHeaders(collections.MutableMapping):
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'collections' has no attribute 'MutableMapping'

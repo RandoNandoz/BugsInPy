@@ -4,22 +4,16 @@ RUN EVERY COMMAND
 
 
 ======================================================================
-ERROR: test_other_python_types_item (tests.test_exporters.PythonItemExporterTest)
+ERROR: test_exporters (unittest.loader._FailedTest.test_exporters)
 ----------------------------------------------------------------------
+ImportError: Failed to import test module: test_exporters
 Traceback (most recent call last):
-  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_exporters.py", line 147, in test_other_python_types_item
-    exported = ie.export_item(item)
-  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/exporters.py", line 287, in export_item
-    result = dict(self._get_serialized_fields(item))
-  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/exporters.py", line 75, in _get_serialized_fields
-    value = self.serialize_field(field, field_name, item[field_name])
-  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/exporters.py", line 267, in serialize_field
-    return serializer(value)
-  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/exporters.py", line 279, in _serialize_value
-    return to_unicode(value, encoding=self.encoding)
-  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/utils/python.py", line 103, in to_unicode
-    raise TypeError('to_unicode must receive a bytes, str or unicode '
-TypeError: to_unicode must receive a bytes, str or unicode object, got bool
+  File "/opt/conda/envs/15d0f57a2cebdf99242474e1bf120ad2/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_exporters.py", line 8, in <module>
+    from six.moves import cPickle as pickle
+ModuleNotFoundError: No module named 'six.moves'
+
 
 ----------------------------------------------------------------------
 Ran 1 test in 0.000s

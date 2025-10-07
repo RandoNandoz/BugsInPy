@@ -4,14 +4,26 @@ RUN EVERY COMMAND
 
 
 ======================================================================
-FAIL: test_spidermanager_deprecation (tests.test_crawler.CrawlerRunnerTestCase)
+ERROR: test_crawler (unittest.loader._FailedTest.test_crawler)
 ----------------------------------------------------------------------
+ImportError: Failed to import test module: test_crawler
 Traceback (most recent call last):
-  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_crawler.py", line 101, in test_spidermanager_deprecation
-    self.assertIsInstance(runner.spider_loader, CustomSpiderLoader)
-AssertionError: <scrapy.spiderloader.SpiderLoader object at 0x7f773cbe72e0> is not an instance of <class 'tests.test_crawler.CustomSpiderLoader'>
+  File "/opt/conda/envs/dc92a270b5fca5148bc77c80b20b5529/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_crawler.py", line 6, in <module>
+    from scrapy.crawler import Crawler, CrawlerRunner
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/__init__.py", line 48, in <module>
+    from scrapy.spider import Spider
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/spider.py", line 8, in <module>
+    from scrapy import log
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/log.py", line 14, in <module>
+    from scrapy.settings import overridden_settings
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/settings/__init__.py", line 5, in <module>
+    from collections import MutableMapping
+ImportError: cannot import name 'MutableMapping' from 'collections' (/opt/conda/envs/dc92a270b5fca5148bc77c80b20b5529/lib/python3.13/collections/__init__.py)
+
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.001s
+Ran 1 test in 0.000s
 
-FAILED (failures=1)
+FAILED (errors=1)

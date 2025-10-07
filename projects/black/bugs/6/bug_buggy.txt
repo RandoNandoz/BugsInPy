@@ -5,19 +5,21 @@ RUN EVERY COMMAND
 
 
 ======================================================================
-ERROR: test_async_as_identifier (tests.test_black.BlackTestCase)
+ERROR: test_black (unittest.loader._FailedTest.test_black)
 ----------------------------------------------------------------------
+ImportError: Failed to import test module: test_black
 Traceback (most recent call last):
-  File "/opt/conda/envs/9a5e1cb72f6ccedabd1a075e4161dd27/lib/python3.8/unittest/mock.py", line 1325, in patched
-    return func(*newargs, **newkeywargs)
-  File "/home/user/BugsInPy/temp/projects/black/tests/test_black.py", line 508, in test_async_as_identifier
-    source, expected = read_data("async_as_identifier")
-  File "/home/user/BugsInPy/temp/projects/black/tests/test_black.py", line 64, in read_data
-    with open(base_dir / name, "r", encoding="utf8") as test:
-FileNotFoundError: [Errno 2] No such file or directory: '/home/user/BugsInPy/temp/projects/black/tests/data/async_as_identifier.py'
+  File "/opt/conda/envs/1b157e3e27e6637b27130ce384f4c783/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/user/BugsInPy/temp/projects/black/tests/test_black.py", line 30, in <module>
+    import black
+  File "/home/user/BugsInPy/temp/projects/black/black.py", line 43, in <module>
+    from typed_ast import ast3, ast27
+ModuleNotFoundError: No module named 'typed_ast'
+
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.001s
+Ran 1 test in 0.000s
 
 FAILED (errors=1)
 RUN EVERY COMMAND
@@ -25,20 +27,20 @@ RUN EVERY COMMAND
 python -m unittest -q tests.test_black.BlackTestCase.test_async_as_identifier
 
 ======================================================================
-FAIL: test_python37 (tests.test_black.BlackTestCase)
+ERROR: test_black (unittest.loader._FailedTest.test_black)
 ----------------------------------------------------------------------
+ImportError: Failed to import test module: test_black
 Traceback (most recent call last):
-  File "/opt/conda/envs/9a5e1cb72f6ccedabd1a075e4161dd27/lib/python3.8/unittest/mock.py", line 1325, in patched
-    return func(*newargs, **newkeywargs)
-  File "/home/user/BugsInPy/temp/projects/black/tests/test_black.py", line 533, in test_python37
-    self.invokeBlack([str(source_path), "--target-version", "py36"], exit_code=123)
-  File "/home/user/BugsInPy/temp/projects/black/tests/test_black.py", line 168, in invokeBlack
-    self.assertEqual(result.exit_code, exit_code, msg=runner.stderr_bytes.decode())
-AssertionError: 0 != 123 : All done! ✨ 🍰 ✨
-1 file left unchanged.
+  File "/opt/conda/envs/1b157e3e27e6637b27130ce384f4c783/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/user/BugsInPy/temp/projects/black/tests/test_black.py", line 30, in <module>
+    import black
+  File "/home/user/BugsInPy/temp/projects/black/black.py", line 43, in <module>
+    from typed_ast import ast3, ast27
+ModuleNotFoundError: No module named 'typed_ast'
 
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.131s
+Ran 1 test in 0.000s
 
-FAILED (failures=1)
+FAILED (errors=1)

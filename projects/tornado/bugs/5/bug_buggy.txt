@@ -3,22 +3,37 @@ RUN EVERY COMMAND
 0
 
 
-======================================================================
-FAIL: test_clock_backwards (tornado.test.ioloop_test.TestPeriodicCallbackMath)
-----------------------------------------------------------------------
+/home/user/BugsInPy/temp/projects/tornado/tornado/util.py:259: SyntaxWarning: invalid escape sequence '\d'
+  ``\d`` cannot be unescaped).
 Traceback (most recent call last):
-  File "/home/user/BugsInPy/temp/projects/tornado/tornado/test/ioloop_test.py", line 838, in test_clock_backwards
-    [1010, 1020, 1030, 1040, 1050])
-AssertionError: Lists differ: [1010.0, 1010.0, 1010.0, 1010.0, 1010.0] != [1010, 1020, 1030, 1040, 1050]
-
-First differing element 1:
-1010.0
-1020
-
-- [1010.0, 1010.0, 1010.0, 1010.0, 1010.0]
-+ [1010, 1020, 1030, 1040, 1050]
-
-----------------------------------------------------------------------
-Ran 1 test in 0.001s
-
-FAILED (failures=1)
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/opt/conda/envs/6355a75ba25afed785206689a7d64506/lib/python3.13/unittest/__main__.py", line 18, in <module>
+    main(module=None)
+    ~~~~^^^^^^^^^^^^^
+  File "/opt/conda/envs/6355a75ba25afed785206689a7d64506/lib/python3.13/unittest/main.py", line 103, in __init__
+    self.parseArgs(argv)
+    ~~~~~~~~~~~~~~^^^^^^
+  File "/opt/conda/envs/6355a75ba25afed785206689a7d64506/lib/python3.13/unittest/main.py", line 142, in parseArgs
+    self.createTests()
+    ~~~~~~~~~~~~~~~~^^
+  File "/opt/conda/envs/6355a75ba25afed785206689a7d64506/lib/python3.13/unittest/main.py", line 153, in createTests
+    self.test = self.testLoader.loadTestsFromNames(self.testNames,
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+                                                   self.module)
+                                                   ^^^^^^^^^^^^
+  File "/opt/conda/envs/6355a75ba25afed785206689a7d64506/lib/python3.13/unittest/loader.py", line 207, in loadTestsFromNames
+    suites = [self.loadTestsFromName(name, module) for name in names]
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/opt/conda/envs/6355a75ba25afed785206689a7d64506/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/user/BugsInPy/temp/projects/tornado/tornado/test/ioloop_test.py", line 20, in <module>
+    from tornado.testing import AsyncTestCase, bind_unused_port, ExpectLog, gen_test
+  File "/home/user/BugsInPy/temp/projects/tornado/tornado/testing.py", line 16, in <module>
+    from tornado.httpclient import AsyncHTTPClient
+  File "/home/user/BugsInPy/temp/projects/tornado/tornado/httpclient.py", line 49, in <module>
+    from tornado import gen, httputil, stack_context
+  File "/home/user/BugsInPy/temp/projects/tornado/tornado/httputil.py", line 105, in <module>
+    class HTTPHeaders(collections.MutableMapping):
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'collections' has no attribute 'MutableMapping'

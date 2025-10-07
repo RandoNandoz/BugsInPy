@@ -3,7 +3,9 @@ RUN EVERY COMMAND
 0
 
 
+/home/user/BugsInPy/temp/projects/tornado/tornado/ioloop.py:265: DeprecationWarning: There is no current event loop
+  loop = asyncio.get_event_loop()
 ----------------------------------------------------------------------
-Ran 1 test in 0.034s
+Ran 1 test in 0.004s
 
 OK

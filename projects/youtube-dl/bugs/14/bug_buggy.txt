@@ -4,14 +4,15 @@ RUN EVERY COMMAND
 
 
 ======================================================================
-ERROR: test_youtube_chapters (test.test_youtube_chapters.TestYoutubeChapters)
+ERROR: test_youtube_chapters (test.test_youtube_chapters.TestYoutubeChapters.test_youtube_chapters)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
   File "/home/user/BugsInPy/temp/projects/youtube-dl/test/test_youtube_chapters.py", line 270, in test_youtube_chapters
     self, ie._extract_chapters_from_description(description, duration),
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AttributeError: 'YoutubeIE' object has no attribute '_extract_chapters_from_description'
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.000s
+Ran 1 test in 0.001s
 
 FAILED (errors=1)

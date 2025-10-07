@@ -4,10 +4,10 @@ RUN EVERY COMMAND
 
 
 ======================================================================
-ERROR: test_empty (tests.test_black.BlackTestCase)
+ERROR: test_empty (tests.test_black.BlackTestCase.test_empty)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/opt/conda/envs/000e642a2238316a31276b441184e2a5/lib/python3.8/unittest/mock.py", line 1325, in patched
+  File "/opt/conda/envs/db80bd6414591e8f74ee92ba4b810832/lib/python3.13/unittest/mock.py", line 1426, in patched
     return func(*newargs, **newkeywargs)
   File "/home/user/BugsInPy/temp/projects/black/tests/test_black.py", line 106, in test_empty
     actual = fs(source)
@@ -15,6 +15,7 @@ Traceback (most recent call last):
     src_node = lib2to3_parse(src_contents)
   File "/home/user/BugsInPy/temp/projects/black/black.py", line 626, in lib2to3_parse
     if src_txt[-1] != "\n":
+       ~~~~~~~^^^^
 IndexError: string index out of range
 
 ----------------------------------------------------------------------

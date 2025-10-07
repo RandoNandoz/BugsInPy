@@ -3,18 +3,23 @@ RUN EVERY COMMAND
 0
 
 
-/opt/conda/envs/15f0149b1fbf715d94535d380cb72343/lib/python3.8/unittest/case.py:704: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp57fszarr/requests.seen' mode='a+' encoding='UTF-8'>
-  outcome.errors.clear()
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ======================================================================
-FAIL: test_dupefilter_path (tests.test_dupefilters.RFPDupeFilterTest)
+ERROR: test_dupefilters (unittest.loader._FailedTest.test_dupefilters)
 ----------------------------------------------------------------------
+ImportError: Failed to import test module: test_dupefilters
 Traceback (most recent call last):
-  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_dupefilters.py", line 43, in test_dupefilter_path
-    assert df2.request_seen(r1)
-AssertionError
+  File "/opt/conda/envs/dc92a270b5fca5148bc77c80b20b5529/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/user/BugsInPy/temp/projects/scrapy/tests/test_dupefilters.py", line 6, in <module>
+    from scrapy.dupefilters import RFPDupeFilter
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/__init__.py", line 27, in <module>
+    from . import _monkeypatches
+  File "/home/user/BugsInPy/temp/projects/scrapy/scrapy/_monkeypatches.py", line 2, in <module>
+    from six.moves import copyreg
+ModuleNotFoundError: No module named 'six.moves'
+
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.003s
+Ran 1 test in 0.000s
 
-FAILED (failures=1)
+FAILED (errors=1)
