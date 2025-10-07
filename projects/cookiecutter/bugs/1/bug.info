@@ -1,4 +1,4 @@
-python_version="3.6.9"
+python_version="3.13.7"
 pythonpath="cookiecutter/build/lib/"
 buggy_commit_id="c15633745df6abdb24e02746b82aadb20b8cdf8c"
 fixed_commit_id="7f6804c4953a18386809f11faf4d86898570debc"

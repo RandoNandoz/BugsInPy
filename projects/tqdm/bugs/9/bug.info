@@ -1,4 +1,4 @@
-python_version="3.6.9"
+python_version="3.13.7"
 pythonpath="tqdm/build/lib/"
 buggy_commit_id="9da1d5d116aec7a23d8f6dc22d5e23ecb1c40a7c"
 fixed_commit_id="d877c1dfb4739852105f7b967a8fceb869ac5042"

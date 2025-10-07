@@ -1,4 +1,4 @@
-python_version="3.6.9"
+python_version="3.13.7"
 pythonpath="ansible/build/lib/"
 buggy_commit_id="da07b98b7a433493728ddb7ac7efbd20b8988776"
 fixed_commit_id="52f3ce8a808f943561803bd664e695fed1841fe8"
