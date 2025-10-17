@@ -15,18 +15,18 @@ _________ ERROR collecting test/units/plugins/shell/test_powershell.py _________
 ImportError while importing test module '/home/user/BugsInPy/temp/projects/ansible/test/units/plugins/shell/test_powershell.py'.
 Hint: make sure your test modules/packages have valid Python names.
 Traceback:
-/opt/conda/envs/ba8c90a2b7fd1c471c7552ef9ab46990/lib/python3.13/importlib/__init__.py:88: in import_module
+/opt/conda/envs/3527f385786589fd1a9550282bb2bf8e/lib/python3.13/importlib/__init__.py:88: in import_module
     return _bootstrap._gcd_import(name[level:], package, level)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 test/units/plugins/shell/test_powershell.py:1: in <module>
     from ansible.plugins.shell.powershell import _parse_clixml, ShellModule
-/opt/conda/envs/ba8c90a2b7fd1c471c7552ef9ab46990/lib/python3.13/site-packages/ansible_base-2.10.0.dev0-py3.13.egg/ansible/plugins/__init__.py:26: in <module>
+/opt/conda/envs/3527f385786589fd1a9550282bb2bf8e/lib/python3.13/site-packages/ansible_base-2.10.0.dev0-py3.13.egg/ansible/plugins/__init__.py:26: in <module>
     from ansible import constants as C
-/opt/conda/envs/ba8c90a2b7fd1c471c7552ef9ab46990/lib/python3.13/site-packages/ansible_base-2.10.0.dev0-py3.13.egg/ansible/constants.py:19: in <module>
+/opt/conda/envs/3527f385786589fd1a9550282bb2bf8e/lib/python3.13/site-packages/ansible_base-2.10.0.dev0-py3.13.egg/ansible/constants.py:19: in <module>
     from ansible.config.manager import ConfigManager, ensure_type, get_ini_config_value
-/opt/conda/envs/ba8c90a2b7fd1c471c7552ef9ab46990/lib/python3.13/site-packages/ansible_base-2.10.0.dev0-py3.13.egg/ansible/config/manager.py:29: in <module>
+/opt/conda/envs/3527f385786589fd1a9550282bb2bf8e/lib/python3.13/site-packages/ansible_base-2.10.0.dev0-py3.13.egg/ansible/config/manager.py:29: in <module>
     from ansible.module_utils.six.moves import configparser
 E   ModuleNotFoundError: No module named 'ansible.module_utils.six.moves'
 =========================== short test summary info ============================
 ERROR test/units/plugins/shell/test_powershell.py
-=============================== 1 error in 0.04s ===============================
+=============================== 1 error in 0.05s ===============================

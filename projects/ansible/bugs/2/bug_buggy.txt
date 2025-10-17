@@ -9,41 +9,8 @@ platform linux -- Python 3.13.7, pytest-8.4.2, pluggy-1.5.0
 rootdir: /home/user/BugsInPy/temp/projects/ansible
 collected 1 item
 
-test/units/utils/test_version.py F                                       [100%]
+test/units/utils/test_version.py .                                       [100%]
 
-=================================== FAILURES ===================================
-__________________________________ test_alpha __________________________________
-
-    def test_alpha():
-        assert _Alpha('a') == _Alpha('a')
-        assert _Alpha('a') == 'a'
-        assert _Alpha('a') != _Alpha('b')
-        assert _Alpha('a') != 1
-        assert _Alpha('a') < _Alpha('b')
-        assert _Alpha('a') < 'c'
-        assert _Alpha('a') > _Numeric(1)
-        with pytest.raises(ValueError):
-            _Alpha('a') < None
-        assert _Alpha('a') <= _Alpha('a')
-        assert _Alpha('a') <= _Alpha('b')
-        assert _Alpha('b') >= _Alpha('a')
-        assert _Alpha('b') >= _Alpha('b')
-    
-        # The following 3*6 tests check that all comparison operators perform
-        # as expected. DO NOT remove any of them, or reformulate them (to remove
-        # the explicit `not`)!
-    
-        assert _Alpha('a') == _Alpha('a')
-        assert not _Alpha('a') != _Alpha('a')  # pylint: disable=unneeded-not
-        assert not _Alpha('a') < _Alpha('a')  # pylint: disable=unneeded-not
-        assert _Alpha('a') <= _Alpha('a')
->       assert not _Alpha('a') > _Alpha('a')  # pylint: disable=unneeded-not
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       AssertionError: assert not 'a' > 'a'
-E        +  where 'a' = _Alpha('a')
-E        +  and   'a' = _Alpha('a')
-
-test/units/utils/test_version.py:279: AssertionError
 =============================== warnings summary ===============================
 test/units/utils/test_version.py:166
   /home/user/BugsInPy/temp/projects/ansible/test/units/utils/test_version.py:166: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
@@ -70,9 +37,7 @@ test/units/utils/test_version.py:175
     StrictVersion('1.2.3'),
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED test/units/utils/test_version.py::test_alpha - AssertionError: assert ...
-======================== 1 failed, 6 warnings in 0.08s =========================
+======================== 1 passed, 6 warnings in 0.08s =========================
 RUN EVERY COMMAND
 1
 pytest test/units/utils/test_version.py::test_alpha
@@ -82,41 +47,8 @@ platform linux -- Python 3.13.7, pytest-8.4.2, pluggy-1.5.0
 rootdir: /home/user/BugsInPy/temp/projects/ansible
 collected 1 item
 
-test/units/utils/test_version.py F                                       [100%]
+test/units/utils/test_version.py .                                       [100%]
 
-=================================== FAILURES ===================================
-_________________________________ test_numeric _________________________________
-
-    def test_numeric():
-        assert _Numeric(1) == _Numeric(1)
-        assert _Numeric(1) == 1
-        assert _Numeric(1) != _Numeric(2)
-        assert _Numeric(1) != 'a'
-        assert _Numeric(1) < _Numeric(2)
-        assert _Numeric(1) < 3
-        assert _Numeric(1) < _Alpha('b')
-        with pytest.raises(ValueError):
-            _Numeric(1) < None
-        assert _Numeric(1) <= _Numeric(1)
-        assert _Numeric(1) <= _Numeric(2)
-        assert _Numeric(2) >= _Numeric(1)
-        assert _Numeric(2) >= _Numeric(2)
-    
-        # The following 3*6 tests check that all comparison operators perform
-        # as expected. DO NOT remove any of them, or reformulate them (to remove
-        # the explicit `not`)!
-    
-        assert _Numeric(1) == _Numeric(1)
-        assert not _Numeric(1) != _Numeric(1)  # pylint: disable=unneeded-not
-        assert not _Numeric(1) < _Numeric(1)  # pylint: disable=unneeded-not
-        assert _Numeric(1) <= _Numeric(1)
->       assert not _Numeric(1) > _Numeric(1)  # pylint: disable=unneeded-not
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       assert not 1 > 1
-E        +  where 1 = _Numeric(1)
-E        +  and   1 = _Numeric(1)
-
-test/units/utils/test_version.py:320: AssertionError
 =============================== warnings summary ===============================
 test/units/utils/test_version.py:166
   /home/user/BugsInPy/temp/projects/ansible/test/units/utils/test_version.py:166: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
@@ -143,6 +75,4 @@ test/units/utils/test_version.py:175
     StrictVersion('1.2.3'),
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED test/units/utils/test_version.py::test_numeric - assert not 1 > 1
-======================== 1 failed, 6 warnings in 0.06s =========================
+======================== 1 passed, 6 warnings in 0.06s =========================

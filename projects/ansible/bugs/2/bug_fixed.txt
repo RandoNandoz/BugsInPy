@@ -37,7 +37,7 @@ test/units/utils/test_version.py:175
     StrictVersion('1.2.3'),
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 1 passed, 6 warnings in 0.07s =========================
+======================== 1 passed, 6 warnings in 0.08s =========================
 RUN EVERY COMMAND
 1
 pytest test/units/utils/test_version.py::test_alpha
@@ -75,4 +75,4 @@ test/units/utils/test_version.py:175
     StrictVersion('1.2.3'),
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 1 passed, 6 warnings in 0.05s =========================
+======================== 1 passed, 6 warnings in 0.06s =========================
